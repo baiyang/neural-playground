@@ -77,7 +77,9 @@ function render(d){
    const minutes=Math.ceil(d.seconds/d.round*(c.rounds-d.round)/60);
    el("status").textContent+="　预计还需约 "+minutes+" 分钟";
  }
- el("config").textContent+=" · "+(c.selfplay_workers||1)+" 个自博弈进程 · 价值头停用 · 四手终局证明 · 每手选搜索最高";
+ const terminalOnly=c.search_mode==="terminal-only";
+ const searchName={"terminal-only":"仅落子后判终局",immediate:"双方一步成五检查"}[c.search_mode]||"四手终局证明";
+ el("config").textContent+=" · "+(c.selfplay_workers||1)+" 个自博弈进程 · 价值头停用 · "+searchName+" · 每手选搜索最高";
  if(c.policy_head==="line")el("config").textContent+=" · 五格线段策略头";
  const priorRounds=c.round_offset || 0;
  if(priorRounds)el("status").textContent+="　累计第 "+(priorRounds+d.round)+" 轮";
@@ -95,7 +97,7 @@ function render(d){
  el("move").textContent=step?"第 "+pos+" 手 · "+side+"棋 "+coord(step.move):"空棋盘 · 黑棋先行";
  el("value").textContent=step?"策略头原先首选 "+coord(step.prior_move)+"。搜索中的未知局面按中性值处理。":"向右拖动回放条，查看每步的策略输出和搜索记录。";
  el("played").textContent=step?"实走 "+coord(step.move)+"，获得 "+step.played_visits+" / "+c.simulations+" 次访问。":"";
- if(step?.target!==undefined)el("played").textContent+=" 策略训练目标 "+(100*step.target).toFixed(1)+"%，已证败 "+step.proven_losses+" 个首着。";
+ if(step?.target!==undefined)el("played").textContent+=" 策略训练目标 "+(100*step.target).toFixed(1)+"%"+(terminalOnly?"。":"，已证败 "+step.proven_losses+" 个首着。");
  el("choices").replaceChildren();
  if(step)for(const [a,n] of step.top){const li=document.createElement("li");li.style.setProperty("--width",(100*n/c.simulations)+"%");li.textContent=coord(a)+"　"+n+" 次";el("choices").append(li)}
  const result=data.result;

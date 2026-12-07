@@ -17,6 +17,10 @@
 | 起始权重与最终权重 | [第 1700 轮种子](weights/selfplay-seed-1700.pt) · [第 1750 轮模型](runs/selfplay-line16-terminal200/round-50.pt) |
 | 训练曲线和纯模型测试 | [运行回放](runs/selfplay-line16-terminal200/index.html) · [评测汇总](runs/selfplay-line16-terminal200/results-summary.json) |
 
+另有一个从随机权重开始的自博弈实验。搜索在模拟落子后只检查成五与满盘。入口、配置和换色评测命令见 [仅判实际终局的自博弈](training/selfplay/README.md#仅判实际终局的自博弈)。
+
+[双方一步成五检查](training/selfplay/README.md#双方一步成五检查) 也是从随机权重开始。搜索先找出当前双方一步能成五的空格，再用 MCTS 产生策略训练目标。
+
 ## 监督训练教学
 
 监督训练的三个 CNN 对手、数据及教学资料单独保留。可从[图文教程](tutorial/gomoku-lab.html)、[交互笔记本](tutorial/gomoku-lab.ipynb)和[数据说明](data/README.md)开始。相关入口为 [监督初训](training/train_baseline.py)、[监督微调](training/train_experience.py)和[监督评测](evaluation/evaluate.py)。

@@ -86,6 +86,42 @@ class SearchTest(unittest.TestCase):
         self.assertEqual(counts[0, move], 16)
         self.assertEqual(evaluate.call_count, 1)
 
+    @patch("training.selfplay.search.policy_prior", side_effect=uniform)
+    def test_terminal_only_requires_the_winning_move_to_be_played(self, _evaluate):
+        board = np.zeros((1, 64), dtype=np.int8)
+        board[0, 8:12] = 1
+        last = np.array([25])
+        board[0, last] = -1
+        with (
+            patch("training.selfplay.search.probe_terminal_root", side_effect=AssertionError),
+            patch("training.selfplay.search.probe_replies", side_effect=AssertionError),
+            patch("training.selfplay.search.outcome", side_effect=AssertionError),
+        ):
+            first = run_search(None, board, last, 1, search_mode="terminal-only")
+            explored = run_search(None, board, last, 64, search_mode="terminal-only")
+        self.assertEqual(first.policy.argmax(1).item(), 0)
+        self.assertEqual(first.visits[0, 12], 0)
+        self.assertEqual(explored.policy.argmax(1).item(), 12)
+        self.assertEqual(explored.proofs[0, 12], 1)
+
+    @patch("training.selfplay.search.policy_prior", side_effect=uniform)
+    def test_immediate_check_blocks_or_wins_without_four_ply_probes(self, _evaluate):
+        boards = np.zeros((3, 64), dtype=np.int8)
+        boards[:, 9:13] = -1
+        boards[:2, 8] = 1
+        boards[1, 24:28] = 1
+        with (
+            patch("training.selfplay.search.probe_terminal_root", side_effect=AssertionError),
+            patch("training.selfplay.search.probe_replies", side_effect=AssertionError),
+        ):
+            result = run_search(None, boards, np.full(3, 12), 8, search_mode="immediate")
+        np.testing.assert_array_equal(result.policy[:2].argmax(1), [13, 28])
+        np.testing.assert_array_equal(result.policy[[0, 1], [13, 28]], [1., 1.])
+        self.assertEqual(result.proofs[0, 0], -1)
+        self.assertEqual(result.proofs[1, 28], 1)
+        self.assertTrue((result.proofs[2, boards[2] == 0] == -1).all())
+        np.testing.assert_array_equal(result.visits.sum(1), [8, 8, 8])
+
 
 if __name__ == "__main__":
     unittest.main()
