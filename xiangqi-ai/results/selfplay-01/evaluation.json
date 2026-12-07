@@ -1,0 +1,11 @@
+{
+  "openings": 20,
+  "opening_plies": 6,
+  "games": 40,
+  "mcts_simulations": 32,
+  "wins": 5,
+  "draws": 32,
+  "losses": 2,
+  "capped": 1,
+  "seconds": 15.8
+}

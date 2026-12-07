@@ -24,3 +24,7 @@
 ## 监督训练教学
 
 监督训练的三个 CNN 对手、数据及教学资料单独保留。可从[图文教程](tutorial/gomoku-lab.html)、[交互笔记本](tutorial/gomoku-lab.ipynb)和[数据说明](data/README.md)开始。相关入口为 [监督初训](training/train_baseline.py)、[监督微调](training/train_experience.py)和[监督评测](evaluation/evaluate.py)。
+
+## 中国象棋自博弈
+
+[象棋项目](xiangqi-ai/README.md)提供独立训练脚本、24 轮训练结果和内置权重的[离线对弈网页](xiangqi-ai/web/xiangqi-offline.html)。
