@@ -1,6 +1,6 @@
 # 第 1750 轮自博弈源码阅读指南
 
-当前自博弈流程只有一种模式。用策略头引导搜索，用棋盘终局证明排除已证败着，最后用访问分布训练策略。整理保留了第 1701 至 1750 轮全部训练数据和检查点。第 1700 轮只保留一份起始权重，供复跑和基准对照。
+历史实验用策略头引导搜索，用棋盘终局证明排除已证败着，最后用访问分布训练策略。第 1701 至 1750 轮的训练数据和检查点可用于复跑和对照。第 1700 轮保留一份起始权重。
 
 [神经网络与自博弈训练报告](report-terminal-proof.md)有层形状、参数量、训练配置、D6 防守复盘和评测数据。
 
@@ -47,3 +47,36 @@
 .venv/bin/python -m evaluation.early_defense
 .venv/bin/python -m unittest training.selfplay.test_search training.selfplay.test_proofs
 ```
+
+## 仅判实际终局的自博弈
+
+[train_terminal_only.py](train_terminal_only.py) 是独立入口。新实验从随机 CNN 权重和空棋盘开始。MCTS 每次新落一子才检查成五或满盘，未决的新叶子回传 0。搜索引导仍来自学出的策略先验。训练目标是 MCTS 访问分布，棋局的最终结果也随样本保存。
+
+```bash
+.venv/bin/python -m training.selfplay.train_terminal_only \
+  --out runs/terminal-only-reproduction --board-size 16 --rounds 32 \
+  --games 64 --simulations 256 --steps 128 --batch 128 --window 8 --seed 612071
+```
+
+运行目录里的 `index.html` 会自动读取进度、轮内与跨轮损失、首盘回放。中断后用同一入口和输出路径加 `--resume`，恢复权重、优化器、随机状态和经验池。通过 `--stop-after` 可以延长原实验。
+
+用 [selfplay_duel.py](../../evaluation/selfplay_duel.py) 在固定随机开局上交换先后手，JSON 保存对局结果、两份权重的 SHA-256 和按开局配对的得分区间。默认双方直接落子。可选 `--mode terminal-only` 让双方用仅判实际终局的搜索，或用 `--mode respective` 比较新搜索和历史四手证明搜索。搜索对局接受公共预算 `--simulations`。
+
+```bash
+.venv/bin/python -m evaluation.selfplay_duel \
+  runs/terminal-only-reproduction/round-32.pt \
+  runs/selfplay-line16-terminal200/round-50.pt \
+  --seed 954721 --per-length 128 --output runs/terminal-only-reproduction/duel-direct.json
+```
+
+## 双方一步成五检查
+
+[train_immediate.py](train_immediate.py) 从随机权重和空棋盘开始。每个新搜索局面检查双方立即成五的空点。己方能成五时，成五着优先。只剩一个对方成五点时，堵住该点可消除眼前的威胁。对方有两个或更多成五点时，己方一手至多堵住一个。搜索以这些一手能确定的结果引导 MCTS。
+
+```bash
+.venv/bin/python -m training.selfplay.train_immediate \
+  --out runs/immediate-reproduction --board-size 16 --rounds 100 \
+  --games 64 --simulations 256 --steps 128 --batch 128 --window 8 --seed 612071
+```
+
+用运行目录里的 `index.html` 查看训练进度和损失。完成后将 [换色评测](../../evaluation/selfplay_duel.py) 的候选权重换为 `round-100.pt`，即可用双方的网络直接落子。

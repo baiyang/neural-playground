@@ -102,6 +102,36 @@ def _individual_bits(mask):
         mask ^= bit
 
 
+def probe_immediate(boards, size):
+    """只用当前双方的一步成五点，判定各首着的直接结果。"""
+    bits, board_mask, shifts = _cell_bits(size)
+    edges = np.full(boards.shape, UNKNOWN, dtype=np.int8)
+    own = boards == 1
+    enemy = boards == -1
+    own_counts = own.sum(1)
+    enemy_counts = enemy.sum(1)
+    for row in np.flatnonzero((own_counts >= 4) | (enemy_counts >= 4)):
+        ours = sum(bits[i] for i in np.flatnonzero(own[row]))
+        theirs = sum(bits[i] for i in np.flatnonzero(enemy[row]))
+        empty = board_mask ^ (ours | theirs)
+        if empty.bit_count() == 1:
+            edges[row, boards[row] == 0] = 0
+        elif enemy_counts[row] >= 4:
+            threats = _winning_cells(theirs, empty, shifts)
+            if threats:
+                # 当前一手只能占掉一个空点，对方其余成五点仍然有效。
+                edges[row, boards[row] == 0] = -1
+                if threats.bit_count() == 1:
+                    r, c = divmod(threats.bit_length() - 1, size + 1)
+                    edges[row, r * size + c] = UNKNOWN
+        if own_counts[row] >= 4:
+            # 己方先成五就结束，此时对方没有下一手。
+            for win in _individual_bits(_winning_cells(ours, empty, shifts)):
+                r, c = divmod(win.bit_length() - 1, size + 1)
+                edges[row, r * size + c] = 1
+    return edges
+
+
 def _created_wins(stones, empty, shifts):
     """每个合法首着新产生的成五点。枚举恰有两处空位的五格窗口。"""
     by_move = {}

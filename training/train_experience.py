@@ -236,7 +236,7 @@ def opening_bank(exclusions, seed):
     return bank
 
 
-def match(black, white, openings, board_size=8):
+def match(black, white, openings, board_size=8, *, select_moves=None):
     """All openings here have the same length. Batch only the still-live games."""
     size = len(openings)
     area = board_size**2
@@ -250,7 +250,11 @@ def match(black, white, openings, board_size=8):
     results = np.zeros(size,dtype=int)
     for ply in range(len(openings[0]), area):
         side = (-1)**ply
-        moves = predict(black if side == 1 else white, states_of(boards, last, side, board_size))
+        model = black if side == 1 else white
+        if select_moves is None:
+            moves = predict(model, states_of(boards, last, side, board_size))
+        else:
+            moves = select_moves(model, side * boards, last)
         assert (boards[np.arange(len(alive)), moves] == 0).all()
         boards[np.arange(len(alive)), moves] = side
         stop = finished(boards, side, windows)
@@ -261,13 +265,15 @@ def match(black, white, openings, board_size=8):
     return results
 
 
-def arena(candidate, opponent, bank, board_size=8):
+def arena(candidate, opponent, bank, board_size=8, *, select_moves=None):
+    def games(black, white, openings):
+        return match(black, white, openings, board_size, select_moves=select_moves)
+
     pairs = []
     # Keep scores in bank order while batching openings of equal length.
     for _, group in groupby(bank, key=len):
         openings = list(group)
-        pairs.extend(zip(match(candidate, opponent, openings, board_size),
-                         -match(opponent, candidate, openings, board_size)))
+        pairs.extend(zip(games(candidate, opponent, openings), -games(opponent, candidate, openings)))
     pairs = np.array(pairs)
     counts = lambda a: [int((a==v).sum()) for v in (1,0,-1)]
     score = .5 + .5 * pairs.mean(1)
@@ -275,8 +281,8 @@ def arena(candidate, opponent, bank, board_size=8):
     return dict(WDL=counts(pairs), black_WDL=counts(pairs[:,0]), white_WDL=counts(pairs[:,1]),
                 results_by_opening_black_white=pairs.tolist(),
                 score=float(score.mean()), paired_CI95=np.quantile(bootstrap,[.025,.975]).tolist(),
-                empty_board_black_white=[int(match(candidate,opponent,[[]],board_size)[0]),
-                                         int(-match(opponent,candidate,[[]],board_size)[0])])
+                empty_board_black_white=[int(games(candidate, opponent, [[]])[0]),
+                                         int(-games(opponent, candidate, [[]])[0])])
 
 
 def read_archived_data():

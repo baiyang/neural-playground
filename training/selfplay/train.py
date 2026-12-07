@@ -56,7 +56,9 @@ class Progress:
 
 def play_round(model, count, simulations, rng, progress, *, search_records=None):
     """冻结本轮模型。每盘从空盘开始，保存落子前的局面和搜索目标。"""
-    size = progress.data["config"]["board_size"]
+    config = progress.data["config"]
+    size = config["board_size"]
+    mode = config.get("search_mode", "terminal-proof")
     area = size ** 2
     boards = np.zeros((count, area), dtype=np.int8)
     last = np.full(count, -1)
@@ -70,7 +72,7 @@ def play_round(model, count, simulations, rng, progress, *, search_records=None)
     for ply in range(area):
         side = (-1) ** ply
         current = boards[alive]
-        result = run_search(model, side * current, last[alive], simulations, rng)
+        result = run_search(model, side * current, last[alive], simulations, rng, search_mode=mode)
         pi = result.policy
         ties = pi == pi.max(1, keepdims=True)
         moves = np.where(ties, rng.random(ties.shape), -1).argmax(1)
@@ -162,11 +164,19 @@ def restore_training(directory, config, completed, model, optimizer, rng):
                  maxlen=config["window"])
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(*, search_mode="terminal-proof"):
+    from_scratch = search_mode != "terminal-proof"
+    description = {
+        "terminal-only": "从随机权重开始自博弈，只判实际走出的成五或满盘和棋。",
+        "immediate": "从随机权重开始自博弈，检查双方一步成五与满盘和棋。",
+    }.get(search_mode, __doc__)
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--out", type=Path, required=True, help="训练产物目录")
-    parser.add_argument("--initial-weights", help="起始策略权重")
-    parser.add_argument("--round-offset", type=int, default=0, help="累计轮次的起点")
+    if from_scratch:
+        parser.set_defaults(initial_weights=None, round_offset=0)
+    else:
+        parser.add_argument("--initial-weights", help="起始策略权重")
+        parser.add_argument("--round-offset", type=int, default=0, help="累计轮次的起点")
     parser.add_argument("--rounds", type=int, default=50)
     parser.add_argument("--board-size", type=int, choices=(8, 16), default=16)
     parser.add_argument("--games", type=int, default=256, help="每轮自博弈盘数")
@@ -187,9 +197,16 @@ def main():
     if args.resume:
         saved = (args.out / "progress.js").read_text().split("=", 1)[1].strip().removesuffix(";")
         previous = json.loads(saved)
-        if previous["phase"] == "完成":
-            parser.error("该实验已完成，可用最终权重另开续训目录")
+        if previous["config"].get("search_mode", "terminal-proof") != search_mode:
+            parser.error("恢复时必须使用与已有实验相同的训练入口")
+        if from_scratch and (previous["config"].get("initial_weights") or previous["config"].get("round_offset")):
+            parser.error("此入口只能恢复随机初始化的实验")
         completed = len(previous["rounds"])
+        extending = from_scratch and args.stop_after is not None and args.stop_after > completed
+        if previous["phase"] == "完成" and not extending:
+            parser.error("该实验已完成，可用最终权重另开续训目录")
+        if extending:
+            previous.pop("evaluation", None)
         for key in ("initial_weights", "round_offset", "rounds", "board_size", "games", "simulations", "steps",
                     "batch", "window", "seed", "lr", "device", "selfplay_workers"):
             if key in previous["config"]:
@@ -212,7 +229,7 @@ def main():
     model.to(args.device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=.0001)
     config = {k: v for k, v in vars(args).items() if k not in ("out", "resume", "stop_after")}
-    config.update(search_mode="terminal-proof", policy_head="line",
+    config.update(search_mode=search_mode, policy_head="line",
                   parameters=sum(p.numel() for p in model.parameters()))
     if args.initial_weights:
         config["initial_sha256"] = hashlib.sha256(Path(args.initial_weights).read_bytes()).hexdigest()
