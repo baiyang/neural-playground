@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>小恐龙 · 训练监控</title>
+  <style>
+    :root {
+      font-family: Inter, "Noto Sans CJK SC", system-ui, sans-serif;
+      color: #182323;
+      background: #f5f6f4;
+      font-synthesis: none;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+    }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 28px 40px;
+    }
+    header,
+    .bar,
+    .values,
+    .controls,
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    header,
+    .bar,
+    .meta {
+      justify-content: space-between;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 30px;
+      letter-spacing: -1.4px;
+    }
+    h2 {
+      font-size: 16px;
+    }
+    .status {
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .status:before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #6b827d;
+    }
+    .status[data-on="true"]:before {
+      background: #139473;
+      box-shadow: 0 0 0 4px #d4eee7;
+    }
+    .progress {
+      background: #e0e6e2;
+      height: 6px;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-top: 13px;
+    }
+    .progress i {
+      background: #157963;
+      display: block;
+      height: 100%;
+      transition: width 0.45s;
+    }
+    section,
+    article {
+      background: white;
+      border: 1px solid #d9dfdb;
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .stats {
+      margin: 20px 0 14px;
+    }
+    .values {
+      align-items: baseline;
+      gap: 10px;
+    }
+    .values b {
+      font-size: 25px;
+      font-variant-numeric: tabular-nums;
+    }
+    .muted,
+    .meta,
+    small {
+      color: #4f625c;
+      font-size: 13px;
+    }
+    .game {
+      margin-bottom: 14px;
+    }
+    .screen {
+      background: #fff;
+      border: 1px solid #e6e9e6;
+      border-radius: 7px;
+      overflow: hidden;
+      margin: 14px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 4/1;
+      max-height: 235px;
+    }
+    .screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      image-rendering: pixelated;
+    }
+    .controls {
+      gap: 6px;
+    }
+    button {
+      font: inherit;
+      font-size: 13px;
+      border: 1px solid #d7dfd9;
+      border-radius: 6px;
+      padding: 6px 10px;
+      color: #364d44;
+      background: #fff;
+      cursor: pointer;
+    }
+    button[aria-pressed="true"] {
+      background: #174a3e;
+      color: #fff;
+      border-color: #174a3e;
+    }
+    button:focus-visible {
+      outline: 3px solid #da8f45;
+    }
+    .charts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .chart {
+      height: 180px;
+      width: 100%;
+      display: block;
+    }
+    .number {
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, monospace;
+    }
+    .foot {
+      margin-top: 12px;
+    }
+    @media (max-width: 680px) {
+      main {
+        padding: 17px 12px;
+      }
+      .charts {
+        grid-template-columns: 1fr;
+      }
+      section,
+      article {
+        padding: 13px;
+      }
+      .bar {
+        gap: 10px;
+      }
+      h1 {
+        font-size: 24px;
+      }
+      .chart {
+        height: 155px;
+      }
+      .screen {
+        margin: 10px 0;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <h1>小恐龙训练监控</h1>
+      <span class="status" id="status">连接中</span>
+    </header>
+    <section class="stats">
+      <div class="bar">
+        <div class="values">
+          <span>环境步数</span><b id="steps">—</b
+          ><span class="muted" id="target"></span>
+        </div>
+        <span id="scoreMetric" class="muted"></span>
+      </div>
+      <div class="progress"><i id="fill"></i></div>
+    </section>
+    <section class="game">
+      <div class="bar">
+        <h2>游戏画面</h2>
+        <div class="controls" role="group" aria-label="画面来源">
+          <button data-mode="sample" aria-pressed="true">训练抽样</button
+          ><button data-mode="evaluation" aria-pressed="false">实时评估</button
+          ><button data-mode="replay" aria-pressed="false">训练回放</button
+          ><button id="demoBtn" data-mode="demo-frame" aria-pressed="false">
+            现场跑一局
+          </button>
+        </div>
+      </div>
+      <div class="screen">
+        <img id="frame" alt="小恐龙游戏画面" hidden /><span
+          class="muted"
+          id="empty"
+          >等候画面</span
+        >
+      </div>
+      <div class="meta"><span id="caption"></span><span id="time"></span></div>
+    </section>
+    <div class="charts">
+      <article>
+        <div class="bar">
+          <h2>策略损失</h2>
+          <span class="number" id="policyValue">—</span>
+        </div>
+        <canvas
+          class="chart"
+          id="policy"
+          aria-label="PPO 策略损失随环境步数变化"
+        ></canvas>
+      </article>
+      <article>
+        <div class="bar">
+          <h2>价值损失</h2>
+          <span class="number" id="valueValue">—</span>
+        </div>
+        <canvas
+          class="chart"
+          id="value"
+          aria-label="价值损失随环境步数变化"
+        ></canvas>
+      </article>
+    </div>
+    <p class="foot muted">
+      每个点对应一次 PPO
+      更新，横轴为累计环境步数。训练回放保留最近结束一局的最后 30 秒。
+    </p>
+  </main>
+  <script>
+    const el = (id) => document.getElementById(id),
+      fmt = (n) => Number(n).toLocaleString("zh-CN");
+    let mode = "sample",
+      historyRows = [],
+      finished = false,
+      lastFrame = "",
+      selected = false;
+    async function read(url) {
+      const r = await fetch(url, { cache: "no-store" });
+      return r.ok ? r.json() : null;
+    }
+    function switchMode(m) {
+      mode = m;
+      lastFrame = "";
+      document
+        .querySelectorAll("[data-mode]")
+        .forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === m));
+      show(null, "读取画面…");
+    }
+    document.querySelectorAll("[data-mode]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          selected = true;
+          switchMode(b.dataset.mode);
+        }),
+    );
+    el("demoBtn").onclick = async () => {
+      selected = true;
+      switchMode("demo-frame");
+      try {
+        const res = await fetch("/demo", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+        });
+        if (!res.ok) show(null, "当前还没有可用的模型");
+      } catch {
+        show(null, "连接中断");
+      }
+    };
+    function show(url, message) {
+      el("frame").hidden = !url;
+      el("empty").hidden = !!url;
+      if (url && lastFrame !== url) {
+        el("frame").src = url;
+        lastFrame = url;
+      }
+      if (!url) {
+        el("empty").textContent = message;
+        el("caption").textContent = "";
+        el("time").textContent = "";
+      }
+    }
+    function chart(id, key, color) {
+      const cv = el(id),
+        w = cv.clientWidth,
+        h = cv.clientHeight,
+        dpr = window.devicePixelRatio || 1;
+      cv.width = w * dpr;
+      cv.height = h * dpr;
+      const c = cv.getContext("2d");
+      c.scale(dpr, dpr);
+      const data = historyRows.filter((r) => Number.isFinite(r[key]));
+      if (!data.length) return;
+      const ys = data.map((r) => r[key]),
+        lo = Math.min(...ys),
+        hi = Math.max(...ys);
+      const l = 55,
+        t = 15,
+        r = w - 8,
+        b = h - 25,
+        range = hi - lo || 1;
+      const x = (s) =>
+          l +
+          ((s - data[0].steps) /
+            Math.max(1, data.at(-1).steps - data[0].steps)) *
+            (r - l),
+        y = (v) => b - ((v - lo) / range) * (b - t);
+      c.font = "11px system-ui";
+      c.lineWidth = 1;
+      c.fillStyle = "#576660";
+      for (let i = 0; i < 4; i++) {
+        const v = lo + (range * i) / 3;
+        c.strokeStyle = "#e1e8e3";
+        c.beginPath();
+        c.moveTo(l, y(v));
+        c.lineTo(r, y(v));
+        c.stroke();
+        c.fillText(v.toFixed(id === "policy" ? 4 : 2), 0, y(v) + 3);
+      }
+      c.fillText(fmt(data[0].steps), l, b + 18);
+      c.textAlign = "right";
+      c.fillText(fmt(data.at(-1).steps), r, b + 18);
+      c.strokeStyle = color;
+      c.lineWidth = 2;
+      c.lineJoin = "round";
+      c.beginPath();
+      data.forEach((row, i) =>
+        i
+          ? c.lineTo(x(row.steps), y(row[key]))
+          : c.moveTo(x(row.steps), y(row[key])),
+      );
+      c.stroke();
+      el(id + "Value").textContent = data.at(-1)[key].toFixed(4);
+    }
+    function charts() {
+      chart("policy", "policy_gradient_loss", "#167d69");
+      chart("value", "value_loss", "#ad602d");
+    }
+    async function progress() {
+      try {
+        const d = await read("/progress");
+        if (!d) return;
+        historyRows = d.history;
+        finished = d.finished;
+        const row = historyRows.at(-1),
+          n = row?.steps || 0,
+          active = Date.now() / 1000 - d.updated < 35;
+        el("steps").textContent = fmt(n);
+        el("target").textContent =
+          " / " +
+          fmt(d.target) +
+          " 步 · " +
+          (d.target ? Math.floor((n / d.target) * 100) : 0) +
+          "%";
+        el("fill").style.width = (d.target ? (100 * n) / d.target : 0) + "%";
+        el("scoreMetric").textContent =
+          row?.training_score_median != null
+            ? "最近 " +
+              row.rolling_episodes +
+              " 局中位分　" +
+              row.training_score_median
+            : "";
+        el("status").textContent = finished
+          ? "训练已完成"
+          : active
+            ? "训练中"
+            : "等待训练更新";
+        el("status").dataset.on = String(active && !finished);
+        charts();
+        if (finished && !selected) {
+          const sample = await read("/evaluation");
+          const next =
+            sample && Date.now() / 1000 - sample.updated < 3
+              ? "evaluation"
+              : "replay";
+          if (mode !== next) switchMode(next);
+        }
+      } catch {
+        el("status").textContent = "连接中断";
+      } finally {
+        setTimeout(progress, 1500);
+      }
+    }
+    async function picture() {
+      const m = mode;
+      try {
+        if (m === "replay") {
+          const z = await read("/replay-info");
+          if (mode !== m) return;
+          if (z) {
+            show("/replay?v=" + z.updated);
+            el("caption").textContent =
+              "训练环境 1 · 第 " + z.episode + " 局 · 得分 " + z.score;
+            el("time").textContent = "回放";
+          } else show(null, "第一局结束后可看回放");
+        } else {
+          const z = await read("/" + m);
+          if (mode !== m) return;
+          if (!z) {
+            show(
+              null,
+              m === "evaluation"
+                ? "实时评估开始后显示画面"
+                : m === "demo-frame"
+                  ? "正在启动模型和 Chrome…"
+                  : "等待训练抽样",
+            );
+          } else {
+            show("data:image/png;base64," + z.image);
+            el("caption").textContent =
+              (m === "sample"
+                ? "训练环境 1"
+                : m === "demo-frame"
+                  ? "现场演示"
+                  : "实时 Chrome") +
+              " · 第 " +
+              z.episode +
+              " 局 · 得分 " +
+              z.score +
+              " · " +
+              z.action +
+              (z.done ? " · 本局结束" : "");
+            const age = Date.now() / 1000 - z.updated;
+            el("time").textContent =
+              (age < 3 ? "直播" : "最后采样") +
+              " · " +
+              new Date(z.updated * 1000).toLocaleTimeString("zh-CN");
+          }
+        }
+      } catch {
+        if (mode === m) show(null, "连接中断");
+      } finally {
+        setTimeout(picture, mode === "replay" ? 1000 : 125);
+      }
+    }
+    window.addEventListener("resize", charts);
+    progress();
+    picture();
+  </script>
+</html>

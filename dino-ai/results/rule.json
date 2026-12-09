@@ -1,0 +1,313 @@
+{
+  "player": "rule",
+  "clock": "fixed",
+  "target": 500,
+  "games": 30,
+  "chrome": "155.0.8059.79",
+  "median": 489.5,
+  "minimum": 104,
+  "bottom_decile_mean": 114.33333333333333,
+  "target_reached": 15,
+  "rounds": [
+    {
+      "seed": 10000,
+      "score": 367,
+      "crashed": true,
+      "actions": [
+        753,
+        163,
+        0
+      ]
+    },
+    {
+      "seed": 10001,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        959,
+        213,
+        0
+      ]
+    },
+    {
+      "seed": 10002,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        970,
+        202,
+        0
+      ]
+    },
+    {
+      "seed": 10003,
+      "score": 327,
+      "crashed": true,
+      "actions": [
+        683,
+        148,
+        0
+      ]
+    },
+    {
+      "seed": 10004,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        963,
+        209,
+        0
+      ]
+    },
+    {
+      "seed": 10005,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        956,
+        216,
+        0
+      ]
+    },
+    {
+      "seed": 10006,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        967,
+        205,
+        0
+      ]
+    },
+    {
+      "seed": 10007,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        976,
+        196,
+        0
+      ]
+    },
+    {
+      "seed": 10008,
+      "score": 360,
+      "crashed": true,
+      "actions": [
+        740,
+        160,
+        0
+      ]
+    },
+    {
+      "seed": 10009,
+      "score": 212,
+      "crashed": true,
+      "actions": [
+        462,
+        112,
+        0
+      ]
+    },
+    {
+      "seed": 10010,
+      "score": 329,
+      "crashed": true,
+      "actions": [
+        698,
+        138,
+        0
+      ]
+    },
+    {
+      "seed": 10011,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        965,
+        207,
+        0
+      ]
+    },
+    {
+      "seed": 10012,
+      "score": 189,
+      "crashed": true,
+      "actions": [
+        419,
+        99,
+        0
+      ]
+    },
+    {
+      "seed": 10013,
+      "score": 233,
+      "crashed": true,
+      "actions": [
+        506,
+        117,
+        0
+      ]
+    },
+    {
+      "seed": 10014,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        961,
+        211,
+        0
+      ]
+    },
+    {
+      "seed": 10015,
+      "score": 121,
+      "crashed": true,
+      "actions": [
+        285,
+        60,
+        0
+      ]
+    },
+    {
+      "seed": 10016,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        971,
+        201,
+        0
+      ]
+    },
+    {
+      "seed": 10017,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        964,
+        208,
+        0
+      ]
+    },
+    {
+      "seed": 10018,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        967,
+        205,
+        0
+      ]
+    },
+    {
+      "seed": 10019,
+      "score": 104,
+      "crashed": true,
+      "actions": [
+        245,
+        55,
+        0
+      ]
+    },
+    {
+      "seed": 10020,
+      "score": 390,
+      "crashed": true,
+      "actions": [
+        793,
+        168,
+        0
+      ]
+    },
+    {
+      "seed": 10021,
+      "score": 443,
+      "crashed": true,
+      "actions": [
+        873,
+        192,
+        0
+      ]
+    },
+    {
+      "seed": 10022,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        957,
+        215,
+        0
+      ]
+    },
+    {
+      "seed": 10023,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        959,
+        213,
+        0
+      ]
+    },
+    {
+      "seed": 10024,
+      "score": 118,
+      "crashed": true,
+      "actions": [
+        279,
+        58,
+        0
+      ]
+    },
+    {
+      "seed": 10025,
+      "score": 479,
+      "crashed": true,
+      "actions": [
+        942,
+        192,
+        0
+      ]
+    },
+    {
+      "seed": 10026,
+      "score": 382,
+      "crashed": true,
+      "actions": [
+        781,
+        164,
+        0
+      ]
+    },
+    {
+      "seed": 10027,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        955,
+        217,
+        0
+      ]
+    },
+    {
+      "seed": 10028,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        961,
+        211,
+        0
+      ]
+    },
+    {
+      "seed": 10029,
+      "score": 242,
+      "crashed": true,
+      "actions": [
+        526,
+        119,
+        0
+      ]
+    }
+  ]
+}

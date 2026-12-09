@@ -1,0 +1,34 @@
+{
+  "selected_step": 131072,
+  "training_total_steps": 163840,
+  "training_updates": 160,
+  "validation_seeds": [
+    2500,
+    2501,
+    2502,
+    2503,
+    2504,
+    2505
+  ],
+  "validation_target": 650,
+  "candidate_validation": {
+    "131072": [
+      650,
+      650,
+      650,
+      650,
+      650,
+      650
+    ],
+    "163840": [
+      650,
+      650,
+      650,
+      650,
+      650,
+      650
+    ]
+  },
+  "chrome_version": "155.0.8059.79",
+  "weights_sha256": "c4c984dacbe3eeede705017f48bea33a05471be1c3d68b9c7175db2c8cc3834c"
+}

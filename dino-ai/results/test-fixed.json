@@ -1,0 +1,1014 @@
+{
+  "player": "weights/visual-ppo.zip",
+  "clock": "fixed",
+  "target": 500,
+  "games": 100,
+  "chrome": "155.0.8059.79",
+  "median": 500.0,
+  "minimum": 424,
+  "bottom_decile_mean": 492.4,
+  "target_reached": 99,
+  "rounds": [
+    {
+      "seed": 10000,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        489,
+        397,
+        286
+      ]
+    },
+    {
+      "seed": 10001,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        477,
+        387,
+        308
+      ]
+    },
+    {
+      "seed": 10002,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        482,
+        364,
+        326
+      ]
+    },
+    {
+      "seed": 10003,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        482,
+        380,
+        310
+      ]
+    },
+    {
+      "seed": 10004,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        477,
+        387,
+        308
+      ]
+    },
+    {
+      "seed": 10005,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        453,
+        411,
+        308
+      ]
+    },
+    {
+      "seed": 10006,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        458,
+        420,
+        294
+      ]
+    },
+    {
+      "seed": 10007,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        461,
+        397,
+        314
+      ]
+    },
+    {
+      "seed": 10008,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        476,
+        385,
+        311
+      ]
+    },
+    {
+      "seed": 10009,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        490,
+        364,
+        318
+      ]
+    },
+    {
+      "seed": 10010,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        506,
+        358,
+        308
+      ]
+    },
+    {
+      "seed": 10011,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        472,
+        402,
+        298
+      ]
+    },
+    {
+      "seed": 10012,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        479,
+        372,
+        321
+      ]
+    },
+    {
+      "seed": 10013,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        470,
+        403,
+        299
+      ]
+    },
+    {
+      "seed": 10014,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        454,
+        408,
+        310
+      ]
+    },
+    {
+      "seed": 10015,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        445,
+        394,
+        333
+      ]
+    },
+    {
+      "seed": 10016,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        479,
+        391,
+        302
+      ]
+    },
+    {
+      "seed": 10017,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        490,
+        372,
+        310
+      ]
+    },
+    {
+      "seed": 10018,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        476,
+        385,
+        311
+      ]
+    },
+    {
+      "seed": 10019,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        447,
+        416,
+        309
+      ]
+    },
+    {
+      "seed": 10020,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        473,
+        396,
+        303
+      ]
+    },
+    {
+      "seed": 10021,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        467,
+        379,
+        326
+      ]
+    },
+    {
+      "seed": 10022,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        474,
+        380,
+        318
+      ]
+    },
+    {
+      "seed": 10023,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        434,
+        433,
+        305
+      ]
+    },
+    {
+      "seed": 10024,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        479,
+        370,
+        323
+      ]
+    },
+    {
+      "seed": 10025,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        483,
+        363,
+        326
+      ]
+    },
+    {
+      "seed": 10026,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        473,
+        378,
+        321
+      ]
+    },
+    {
+      "seed": 10027,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        499,
+        357,
+        316
+      ]
+    },
+    {
+      "seed": 10028,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        500,
+        365,
+        307
+      ]
+    },
+    {
+      "seed": 10029,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        454,
+        392,
+        326
+      ]
+    },
+    {
+      "seed": 10030,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        486,
+        379,
+        307
+      ]
+    },
+    {
+      "seed": 10031,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        472,
+        400,
+        300
+      ]
+    },
+    {
+      "seed": 10032,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        481,
+        364,
+        327
+      ]
+    },
+    {
+      "seed": 10033,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        461,
+        402,
+        309
+      ]
+    },
+    {
+      "seed": 10034,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        472,
+        397,
+        303
+      ]
+    },
+    {
+      "seed": 10035,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        468,
+        386,
+        318
+      ]
+    },
+    {
+      "seed": 10036,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        499,
+        369,
+        304
+      ]
+    },
+    {
+      "seed": 10037,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        482,
+        371,
+        319
+      ]
+    },
+    {
+      "seed": 10038,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        449,
+        426,
+        297
+      ]
+    },
+    {
+      "seed": 10039,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        487,
+        379,
+        306
+      ]
+    },
+    {
+      "seed": 10040,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        475,
+        385,
+        312
+      ]
+    },
+    {
+      "seed": 10041,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        434,
+        422,
+        316
+      ]
+    },
+    {
+      "seed": 10042,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        436,
+        438,
+        298
+      ]
+    },
+    {
+      "seed": 10043,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        480,
+        401,
+        291
+      ]
+    },
+    {
+      "seed": 10044,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        465,
+        410,
+        297
+      ]
+    },
+    {
+      "seed": 10045,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        475,
+        388,
+        309
+      ]
+    },
+    {
+      "seed": 10046,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        477,
+        404,
+        291
+      ]
+    },
+    {
+      "seed": 10047,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        460,
+        401,
+        311
+      ]
+    },
+    {
+      "seed": 10048,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        451,
+        421,
+        300
+      ]
+    },
+    {
+      "seed": 10049,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        474,
+        402,
+        296
+      ]
+    },
+    {
+      "seed": 10050,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        486,
+        350,
+        336
+      ]
+    },
+    {
+      "seed": 10051,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        485,
+        375,
+        312
+      ]
+    },
+    {
+      "seed": 10052,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        479,
+        377,
+        316
+      ]
+    },
+    {
+      "seed": 10053,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        454,
+        413,
+        305
+      ]
+    },
+    {
+      "seed": 10054,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        451,
+        413,
+        308
+      ]
+    },
+    {
+      "seed": 10055,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        483,
+        363,
+        326
+      ]
+    },
+    {
+      "seed": 10056,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        489,
+        387,
+        296
+      ]
+    },
+    {
+      "seed": 10057,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        476,
+        381,
+        315
+      ]
+    },
+    {
+      "seed": 10058,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        443,
+        413,
+        316
+      ]
+    },
+    {
+      "seed": 10059,
+      "score": 424,
+      "crashed": true,
+      "actions": [
+        404,
+        348,
+        277
+      ]
+    },
+    {
+      "seed": 10060,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        462,
+        413,
+        297
+      ]
+    },
+    {
+      "seed": 10061,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        458,
+        395,
+        319
+      ]
+    },
+    {
+      "seed": 10062,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        482,
+        376,
+        314
+      ]
+    },
+    {
+      "seed": 10063,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        499,
+        340,
+        333
+      ]
+    },
+    {
+      "seed": 10064,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        495,
+        355,
+        322
+      ]
+    },
+    {
+      "seed": 10065,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        487,
+        371,
+        314
+      ]
+    },
+    {
+      "seed": 10066,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        458,
+        405,
+        309
+      ]
+    },
+    {
+      "seed": 10067,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        477,
+        381,
+        314
+      ]
+    },
+    {
+      "seed": 10068,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        458,
+        390,
+        324
+      ]
+    },
+    {
+      "seed": 10069,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        495,
+        368,
+        309
+      ]
+    },
+    {
+      "seed": 10070,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        506,
+        334,
+        332
+      ]
+    },
+    {
+      "seed": 10071,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        473,
+        368,
+        331
+      ]
+    },
+    {
+      "seed": 10072,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        482,
+        382,
+        308
+      ]
+    },
+    {
+      "seed": 10073,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        434,
+        441,
+        297
+      ]
+    },
+    {
+      "seed": 10074,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        469,
+        386,
+        317
+      ]
+    },
+    {
+      "seed": 10075,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        479,
+        371,
+        322
+      ]
+    },
+    {
+      "seed": 10076,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        457,
+        399,
+        316
+      ]
+    },
+    {
+      "seed": 10077,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        463,
+        397,
+        312
+      ]
+    },
+    {
+      "seed": 10078,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        473,
+        377,
+        322
+      ]
+    },
+    {
+      "seed": 10079,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        473,
+        392,
+        307
+      ]
+    },
+    {
+      "seed": 10080,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        460,
+        381,
+        331
+      ]
+    },
+    {
+      "seed": 10081,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        503,
+        348,
+        321
+      ]
+    },
+    {
+      "seed": 10082,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        464,
+        399,
+        309
+      ]
+    },
+    {
+      "seed": 10083,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        516,
+        327,
+        329
+      ]
+    },
+    {
+      "seed": 10084,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        468,
+        409,
+        295
+      ]
+    },
+    {
+      "seed": 10085,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        499,
+        347,
+        326
+      ]
+    },
+    {
+      "seed": 10086,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        458,
+        401,
+        313
+      ]
+    },
+    {
+      "seed": 10087,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        454,
+        419,
+        299
+      ]
+    },
+    {
+      "seed": 10088,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        491,
+        380,
+        301
+      ]
+    },
+    {
+      "seed": 10089,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        475,
+        392,
+        305
+      ]
+    },
+    {
+      "seed": 10090,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        473,
+        398,
+        301
+      ]
+    },
+    {
+      "seed": 10091,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        475,
+        386,
+        311
+      ]
+    },
+    {
+      "seed": 10092,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        461,
+        394,
+        317
+      ]
+    },
+    {
+      "seed": 10093,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        503,
+        349,
+        320
+      ]
+    },
+    {
+      "seed": 10094,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        476,
+        378,
+        318
+      ]
+    },
+    {
+      "seed": 10095,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        484,
+        360,
+        328
+      ]
+    },
+    {
+      "seed": 10096,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        482,
+        391,
+        299
+      ]
+    },
+    {
+      "seed": 10097,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        457,
+        403,
+        312
+      ]
+    },
+    {
+      "seed": 10098,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        460,
+        402,
+        310
+      ]
+    },
+    {
+      "seed": 10099,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        485,
+        372,
+        315
+      ]
+    }
+  ],
+  "training_steps": 131072
+}
