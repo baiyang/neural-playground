@@ -1,0 +1,313 @@
+{
+  "player": "random",
+  "clock": "fixed",
+  "target": 500,
+  "games": 30,
+  "chrome": "155.0.8059.79",
+  "median": 46.0,
+  "minimum": 46,
+  "bottom_decile_mean": 46.0,
+  "target_reached": 0,
+  "rounds": [
+    {
+      "seed": 10000,
+      "score": 46,
+      "crashed": true,
+      "actions": [
+        49,
+        46,
+        38
+      ]
+    },
+    {
+      "seed": 10001,
+      "score": 46,
+      "crashed": true,
+      "actions": [
+        42,
+        42,
+        50
+      ]
+    },
+    {
+      "seed": 10002,
+      "score": 55,
+      "crashed": true,
+      "actions": [
+        54,
+        49,
+        56
+      ]
+    },
+    {
+      "seed": 10003,
+      "score": 47,
+      "crashed": true,
+      "actions": [
+        39,
+        49,
+        48
+      ]
+    },
+    {
+      "seed": 10004,
+      "score": 47,
+      "crashed": true,
+      "actions": [
+        46,
+        52,
+        37
+      ]
+    },
+    {
+      "seed": 10005,
+      "score": 46,
+      "crashed": true,
+      "actions": [
+        50,
+        51,
+        33
+      ]
+    },
+    {
+      "seed": 10006,
+      "score": 60,
+      "crashed": true,
+      "actions": [
+        53,
+        61,
+        61
+      ]
+    },
+    {
+      "seed": 10007,
+      "score": 47,
+      "crashed": true,
+      "actions": [
+        53,
+        40,
+        44
+      ]
+    },
+    {
+      "seed": 10008,
+      "score": 46,
+      "crashed": true,
+      "actions": [
+        39,
+        53,
+        42
+      ]
+    },
+    {
+      "seed": 10009,
+      "score": 46,
+      "crashed": true,
+      "actions": [
+        41,
+        45,
+        47
+      ]
+    },
+    {
+      "seed": 10010,
+      "score": 46,
+      "crashed": true,
+      "actions": [
+        45,
+        47,
+        42
+      ]
+    },
+    {
+      "seed": 10011,
+      "score": 58,
+      "crashed": true,
+      "actions": [
+        58,
+        49,
+        63
+      ]
+    },
+    {
+      "seed": 10012,
+      "score": 47,
+      "crashed": true,
+      "actions": [
+        56,
+        33,
+        46
+      ]
+    },
+    {
+      "seed": 10013,
+      "score": 46,
+      "crashed": true,
+      "actions": [
+        51,
+        41,
+        41
+      ]
+    },
+    {
+      "seed": 10014,
+      "score": 46,
+      "crashed": true,
+      "actions": [
+        36,
+        50,
+        47
+      ]
+    },
+    {
+      "seed": 10015,
+      "score": 47,
+      "crashed": true,
+      "actions": [
+        43,
+        46,
+        46
+      ]
+    },
+    {
+      "seed": 10016,
+      "score": 46,
+      "crashed": true,
+      "actions": [
+        53,
+        40,
+        41
+      ]
+    },
+    {
+      "seed": 10017,
+      "score": 47,
+      "crashed": true,
+      "actions": [
+        45,
+        45,
+        46
+      ]
+    },
+    {
+      "seed": 10018,
+      "score": 46,
+      "crashed": true,
+      "actions": [
+        51,
+        40,
+        43
+      ]
+    },
+    {
+      "seed": 10019,
+      "score": 47,
+      "crashed": true,
+      "actions": [
+        48,
+        47,
+        40
+      ]
+    },
+    {
+      "seed": 10020,
+      "score": 46,
+      "crashed": true,
+      "actions": [
+        52,
+        35,
+        46
+      ]
+    },
+    {
+      "seed": 10021,
+      "score": 46,
+      "crashed": true,
+      "actions": [
+        49,
+        41,
+        43
+      ]
+    },
+    {
+      "seed": 10022,
+      "score": 47,
+      "crashed": true,
+      "actions": [
+        35,
+        39,
+        61
+      ]
+    },
+    {
+      "seed": 10023,
+      "score": 46,
+      "crashed": true,
+      "actions": [
+        49,
+        45,
+        40
+      ]
+    },
+    {
+      "seed": 10024,
+      "score": 53,
+      "crashed": true,
+      "actions": [
+        57,
+        48,
+        50
+      ]
+    },
+    {
+      "seed": 10025,
+      "score": 46,
+      "crashed": true,
+      "actions": [
+        57,
+        40,
+        37
+      ]
+    },
+    {
+      "seed": 10026,
+      "score": 46,
+      "crashed": true,
+      "actions": [
+        36,
+        54,
+        44
+      ]
+    },
+    {
+      "seed": 10027,
+      "score": 46,
+      "crashed": true,
+      "actions": [
+        52,
+        45,
+        36
+      ]
+    },
+    {
+      "seed": 10028,
+      "score": 60,
+      "crashed": true,
+      "actions": [
+        63,
+        61,
+        50
+      ]
+    },
+    {
+      "seed": 10029,
+      "score": 46,
+      "crashed": true,
+      "actions": [
+        50,
+        43,
+        41
+      ]
+    }
+  ]
+}

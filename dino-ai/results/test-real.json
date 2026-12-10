@@ -1,0 +1,344 @@
+{
+  "player": "weights/visual-ppo.zip",
+  "clock": "real",
+  "target": 500,
+  "games": 30,
+  "chrome": "155.0.8059.79",
+  "median": 500.0,
+  "minimum": 500,
+  "bottom_decile_mean": 500.0,
+  "target_reached": 30,
+  "rounds": [
+    {
+      "seed": 20000,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        547,
+        359,
+        265
+      ],
+      "decision_interval_ms_p95": 33.4
+    },
+    {
+      "seed": 20001,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        548,
+        388,
+        236
+      ],
+      "decision_interval_ms_p95": 33.4
+    },
+    {
+      "seed": 20002,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        535,
+        374,
+        262
+      ],
+      "decision_interval_ms_p95": 33.4
+    },
+    {
+      "seed": 20003,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        550,
+        362,
+        260
+      ],
+      "decision_interval_ms_p95": 33.4
+    },
+    {
+      "seed": 20004,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        533,
+        354,
+        283
+      ],
+      "decision_interval_ms_p95": 33.4
+    },
+    {
+      "seed": 20005,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        577,
+        336,
+        257
+      ],
+      "decision_interval_ms_p95": 33.4
+    },
+    {
+      "seed": 20006,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        545,
+        343,
+        284
+      ],
+      "decision_interval_ms_p95": 33.4
+    },
+    {
+      "seed": 20007,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        529,
+        377,
+        264
+      ],
+      "decision_interval_ms_p95": 33.4
+    },
+    {
+      "seed": 20008,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        532,
+        384,
+        256
+      ],
+      "decision_interval_ms_p95": 33.4
+    },
+    {
+      "seed": 20009,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        547,
+        362,
+        263
+      ],
+      "decision_interval_ms_p95": 33.4
+    },
+    {
+      "seed": 20010,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        519,
+        368,
+        283
+      ],
+      "decision_interval_ms_p95": 33.4
+    },
+    {
+      "seed": 20011,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        544,
+        357,
+        271
+      ],
+      "decision_interval_ms_p95": 33.4
+    },
+    {
+      "seed": 20012,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        557,
+        353,
+        260
+      ],
+      "decision_interval_ms_p95": 33.4
+    },
+    {
+      "seed": 20013,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        504,
+        395,
+        273
+      ],
+      "decision_interval_ms_p95": 33.4
+    },
+    {
+      "seed": 20014,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        545,
+        349,
+        277
+      ],
+      "decision_interval_ms_p95": 33.4
+    },
+    {
+      "seed": 20015,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        547,
+        347,
+        277
+      ],
+      "decision_interval_ms_p95": 33.4
+    },
+    {
+      "seed": 20016,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        519,
+        387,
+        265
+      ],
+      "decision_interval_ms_p95": 33.4
+    },
+    {
+      "seed": 20017,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        522,
+        374,
+        276
+      ],
+      "decision_interval_ms_p95": 33.4
+    },
+    {
+      "seed": 20018,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        530,
+        383,
+        259
+      ],
+      "decision_interval_ms_p95": 33.4
+    },
+    {
+      "seed": 20019,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        564,
+        333,
+        275
+      ],
+      "decision_interval_ms_p95": 33.4
+    },
+    {
+      "seed": 20020,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        580,
+        331,
+        260
+      ],
+      "decision_interval_ms_p95": 33.4
+    },
+    {
+      "seed": 20021,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        547,
+        350,
+        275
+      ],
+      "decision_interval_ms_p95": 33.4
+    },
+    {
+      "seed": 20022,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        555,
+        346,
+        271
+      ],
+      "decision_interval_ms_p95": 33.4
+    },
+    {
+      "seed": 20023,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        544,
+        346,
+        282
+      ],
+      "decision_interval_ms_p95": 33.4
+    },
+    {
+      "seed": 20024,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        516,
+        401,
+        254
+      ],
+      "decision_interval_ms_p95": 33.4
+    },
+    {
+      "seed": 20025,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        525,
+        381,
+        266
+      ],
+      "decision_interval_ms_p95": 33.4
+    },
+    {
+      "seed": 20026,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        497,
+        413,
+        262
+      ],
+      "decision_interval_ms_p95": 33.4
+    },
+    {
+      "seed": 20027,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        561,
+        339,
+        271
+      ],
+      "decision_interval_ms_p95": 33.4
+    },
+    {
+      "seed": 20028,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        528,
+        379,
+        265
+      ],
+      "decision_interval_ms_p95": 33.4
+    },
+    {
+      "seed": 20029,
+      "score": 500,
+      "crashed": false,
+      "actions": [
+        553,
+        350,
+        269
+      ],
+      "decision_interval_ms_p95": 33.4
+    }
+  ],
+  "training_steps": 131072
+}

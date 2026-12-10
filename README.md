@@ -28,3 +28,7 @@
 ## 中国象棋自博弈
 
 [象棋项目](xiangqi-ai/README.md)提供独立训练脚本、24 轮训练结果和内置权重的[离线对弈网页](xiangqi-ai/web/xiangqi-offline.html)。
+
+## Chrome 小恐龙视觉强化学习
+
+[小恐龙项目](dino-ai/README.md)使用连续四帧游戏画面训练 CNN 和 PPO，包含训练曲线、示例回放和本机实时监控面板。
