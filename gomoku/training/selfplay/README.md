@@ -32,10 +32,10 @@
 
 ## 从小实验开始
 
-在项目根目录运行。下面命令只下一小轮，便于逐步跟读，写到新的目录。
+以下命令在 `gomoku/` 目录运行，使用仓库根目录的 `.venv`。这个小实验只训练一轮，结果写入新目录。
 
 ```bash
-.venv/bin/python -m training.selfplay.train \
+../.venv/bin/python -m training.selfplay.train \
   --out runs/study-one-round \
   --initial-weights runs/selfplay-line16-terminal200/round-50.pt \
   --round-offset 1750 --rounds 1 --games 8 --simulations 32 --steps 8 --batch 16
@@ -44,8 +44,8 @@
 复测原来的第六手防守题，或执行搜索回归检查。
 
 ```bash
-.venv/bin/python -m evaluation.early_defense
-.venv/bin/python -m unittest training.selfplay.test_search training.selfplay.test_proofs
+../.venv/bin/python -m evaluation.early_defense
+../.venv/bin/python -m unittest training.selfplay.test_search training.selfplay.test_proofs
 ```
 
 ## 仅判实际终局的自博弈
@@ -53,7 +53,7 @@
 [train_terminal_only.py](train_terminal_only.py) 是独立入口。新实验从随机 CNN 权重和空棋盘开始。MCTS 每次新落一子才检查成五或满盘，未决的新叶子回传 0。搜索引导仍来自学出的策略先验。训练目标是 MCTS 访问分布，棋局的最终结果也随样本保存。
 
 ```bash
-.venv/bin/python -m training.selfplay.train_terminal_only \
+../.venv/bin/python -m training.selfplay.train_terminal_only \
   --out runs/terminal-only-reproduction --board-size 16 --rounds 32 \
   --games 64 --simulations 256 --steps 128 --batch 128 --window 8 --seed 612071
 ```
@@ -63,7 +63,7 @@
 用 [selfplay_duel.py](../../evaluation/selfplay_duel.py) 在固定随机开局上交换先后手，JSON 保存对局结果、两份权重的 SHA-256 和按开局配对的得分区间。默认双方直接落子。可选 `--mode terminal-only` 让双方用仅判实际终局的搜索，或用 `--mode respective` 比较新搜索和历史四手证明搜索。搜索对局接受公共预算 `--simulations`。
 
 ```bash
-.venv/bin/python -m evaluation.selfplay_duel \
+../.venv/bin/python -m evaluation.selfplay_duel \
   runs/terminal-only-reproduction/round-32.pt \
   runs/selfplay-line16-terminal200/round-50.pt \
   --seed 954721 --per-length 128 --output runs/terminal-only-reproduction/duel-direct.json
@@ -74,7 +74,7 @@
 [train_immediate.py](train_immediate.py) 从随机权重和空棋盘开始。每个新搜索局面检查双方立即成五的空点。己方能成五时，成五着优先。只剩一个对方成五点时，堵住该点可消除眼前的威胁。对方有两个或更多成五点时，己方一手至多堵住一个。搜索以这些一手能确定的结果引导 MCTS。
 
 ```bash
-.venv/bin/python -m training.selfplay.train_immediate \
+../.venv/bin/python -m training.selfplay.train_immediate \
   --out runs/immediate-reproduction --board-size 16 --rounds 100 \
   --games 64 --simulations 256 --steps 128 --batch 128 --window 8 --seed 612071
 ```

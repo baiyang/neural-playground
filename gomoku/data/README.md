@@ -16,7 +16,7 @@
 
 ## 读一个训练样本
 
-在项目根目录运行下面的 Python 代码。
+在 `gomoku/` 目录运行下面的 Python 代码。
 
 ```python
 import numpy as np
