@@ -7362,7 +7362,7 @@ body.jp-Notebook {max-width: 1100px; margin: 0 auto; padding: clamp(10px, 3vw, 3
 <h1 id="%E4%BA%94%E5%AD%90%E6%A3%8B%E5%AE%9E%E9%AA%8C%E8%AF%BE-%C2%B7-%E4%B8%80%E4%B8%AA%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E6%80%8E%E6%A0%B7%E5%AD%A6%E4%BC%9A%E8%90%BD%E5%AD%90%EF%BC%9F">五子棋实验课 · 一个神经网络怎样学会落子？<a class="anchor-link" href="#%E4%BA%94%E5%AD%90%E6%A3%8B%E5%AE%9E%E9%AA%8C%E8%AF%BE-%C2%B7-%E4%B8%80%E4%B8%AA%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E6%80%8E%E6%A0%B7%E5%AD%A6%E4%BC%9A%E8%90%BD%E5%AD%90%EF%BC%9F">¶</a></h1><p>你执黑在 <strong>B1</strong> 落下第一子。轮到白棋时，初始模型走 <strong>A1</strong>，补过整盘经验的模型走 <strong>D4</strong>。两个模型的 Python 类一模一样。是什么改变了这一手棋？</p>
 <p>我们从一盘可以用眼睛读懂的棋开始，把它变成数字，让三种网络在同一套题上训练，再打开网站使用的三套权重。走到最后，你可以换一个开局，用自己的电脑检验这个问题。</p>
 <p><strong>第一次使用 Jupyter</strong>　带文字的是讲解格，左边有 <code>[ ]</code> 的是代码格。点进代码，按 <strong>Shift + Enter</strong> 执行并移到下一格。<code>[*]</code> 表示还在计算。图、表和打印结果就在对应代码下方。这份笔记本已经带有一次完整执行的输出，也可以先只读。第一次运行按顺序往下走；改过代码，想回到起点，用 <strong>Kernel → Restart Kernel and Run All Cells</strong>。</p>
-<p><strong>在自己的电脑打开</strong>　在含有 <code>README.md</code> 和 <code>requirements.txt</code> 的项目根目录打开终端，使用 Python 3.12 环境，依次执行：</p>
+<p><strong>在自己的电脑打开</strong>　在含有 <code>README.md</code> 和 <code>requirements.txt</code> 的 <code>gomoku/</code> 目录打开终端，使用 Python 3.12 环境，依次执行：</p>
 <div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
 python<span class="w"> </span>-m<span class="w"> </span>jupyterlab<span class="w"> </span>tutorial/gomoku-lab.ipynb
 </pre></div>

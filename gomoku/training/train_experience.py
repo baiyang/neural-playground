@@ -1,6 +1,6 @@
 """Continue training the 8x8 CNN; compare more puzzles with full-game experience.
 
-Run from the project root: python -m training.train_experience --work runs/experience
+Run from the gomoku directory: python -m training.train_experience --work runs/experience
 The external teacher is used only to prepare training and evaluation labels.
 """
 import argparse

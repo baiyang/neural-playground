@@ -159,7 +159,7 @@ PUCT(s,a) = Q(s,a) + 1.6 × sqrt(max(1, N(s))) × P(s,a) / (1 + N(s,a))
 
 每一轮都会生成新的棋局和搜索目标，策略目标的分布也会随模型变化。曲线适合观察训练优化过程，棋力由独立对局和战术题衡量。 [实时页与历史回放][viewer] · [策略 loss 图片][chart]
 
-![全程策略损失曲线，标出第 1701 到 1750 轮的训练区间](/home/mdt/文档/mylab/gomoku-model/runs/selfplay-line16-terminal200/training-loss.png)
+![全程策略损失曲线，标出第 1701 到 1750 轮的训练区间][chart]
 
 ## 纯策略终测和防守细节
 
@@ -195,10 +195,10 @@ PUCT(s,a) = Q(s,a) + 1.6 × sqrt(max(1, N(s))) × P(s,a) / (1 + N(s,a))
 
 在正式续训前，用冻结的第 1700 轮权重以及相同的前五手和黑方策略做了机制对照。512 盘中，旧搜索有 **497 盘**在第 9 手结束，仅停用白方的价值估值仍有 **491 盘**，白方再加入四手终局证明后降到 **0 盘**。因此，这个受控实验里，主要变化发生在加深终局证明之后。第 1750 轮的模型表现来自四手证明、仅训练策略、每手选最高概率以及自博弈数据分布的共同变化。 [机制对照数据][frozen] · [最终训练配置][config]
 
-在项目根目录可用下方命令开启同配置的新实验。它从第 1 轮起就用 4 个进程。历史实验前 7 轮为单进程，第 8 轮切换并重建了 AdamW，因此两次运行的棋谱和最终权重可不同。训练配置中的新输出目录用于保留之前的模型。
+在 `gomoku/` 目录可用下方命令开启同配置的新实验。它从第 1 轮起就用 4 个进程。历史实验前 7 轮为单进程，第 8 轮切换并重建了 AdamW，因此两次运行的棋谱和最终权重可不同。训练配置中的新输出目录用于保留之前的模型。
 
 ```bash
-.venv/bin/python -m training.selfplay.train \
+../.venv/bin/python -m training.selfplay.train \
   --out runs/selfplay-terminal-proof-reproduction \
   --initial-weights weights/selfplay-seed-1700.pt \
   --board-size 16 --round-offset 1700 \
@@ -210,7 +210,7 @@ PUCT(s,a) = Q(s,a) + 1.6 × sqrt(max(1, N(s))) × P(s,a) / (1 + N(s,a))
 当前训练入口统一使用本报告介绍的终局证明与纯策略训练。以下纯策略评测命令可复测第 1750 轮已保存的权重。
 
 ```bash
-.venv/bin/python -m evaluation.size_transfer \
+../.venv/bin/python -m evaluation.size_transfer \
   runs/selfplay-line16-terminal200/round-50.pt \
   weights/selfplay-seed-1700.pt \
   --seed 2187319 --per-length 128 --experience \
@@ -219,31 +219,31 @@ PUCT(s,a) = Q(s,a) + 1.6 × sqrt(max(1, N(s))) × P(s,a) / (1 + N(s,a))
 
 [第 1750 轮检查点][checkpoint] · [第 1700 轮检查点][starting-checkpoint] · [打开离线对弈][play-html]
 
-[config]: /home/mdt/文档/mylab/gomoku-model/runs/selfplay-line16-terminal200/config.json
-[summary]: /home/mdt/文档/mylab/gomoku-model/runs/selfplay-line16-terminal200/results-summary.json
-[train]: /home/mdt/文档/mylab/gomoku-model/training/selfplay/train.py:237
-[states]: /home/mdt/文档/mylab/gomoku-model/training/train_experience.py:88
-[network]: /home/mdt/文档/mylab/gomoku-model/training/selfplay/model.py:8
-[layers]: /home/mdt/文档/mylab/gomoku-model/models/networks.py:37
-[line]: /home/mdt/文档/mylab/gomoku-model/training/selfplay/line_policy.py:27
-[optimizer]: /home/mdt/文档/mylab/gomoku-model/training/selfplay/train.py:213
-[proofs]: /home/mdt/文档/mylab/gomoku-model/training/selfplay/proofs.py:119
-[search]: /home/mdt/文档/mylab/gomoku-model/training/selfplay/search.py:32
-[policy-target]: /home/mdt/文档/mylab/gomoku-model/training/selfplay/proofs.py:43
-[play]: /home/mdt/文档/mylab/gomoku-model/training/selfplay/train.py:57
-[symmetry]: /home/mdt/文档/mylab/gomoku-model/training/train_experience.py:131
-[loss]: /home/mdt/文档/mylab/gomoku-model/training/selfplay/train.py:114
-[parallel]: /home/mdt/文档/mylab/gomoku-model/training/selfplay/parallel.py:77
-[switch]: /home/mdt/文档/mylab/gomoku-model/runs/selfplay-line16-terminal200/parallel-switch.json
-[log]: /home/mdt/文档/mylab/gomoku-model/runs/selfplay-line16-terminal200/training.log
-[shape]: /home/mdt/文档/mylab/gomoku-model/runs/selfplay-line16-terminal200/run-shape.js
-[viewer]: http://127.0.0.1:41276/index.html?plan=1750#round-history
-[chart]: /home/mdt/文档/mylab/gomoku-model/runs/selfplay-line16-terminal200/training-loss.png
-[duels]: /home/mdt/文档/mylab/gomoku-model/runs/selfplay-line16-terminal200/round-50-vs-1700.json
-[arena]: /home/mdt/文档/mylab/gomoku-model/training/train_experience.py:264
-[ranks]: /home/mdt/文档/mylab/gomoku-model/runs/selfplay-line16-terminal200/block-rank-final.json
-[frozen]: /home/mdt/文档/mylab/gomoku-model/runs/selfplay-line16-terminal200/study-evaluation/frozen-1700-proof-summary.json
-[duel-html]: /home/mdt/文档/mylab/gomoku-model/web/gomoku-duel.html:489
-[checkpoint]: /home/mdt/文档/mylab/gomoku-model/runs/selfplay-line16-terminal200/round-50.pt
-[starting-checkpoint]: /home/mdt/文档/mylab/gomoku-model/weights/selfplay-seed-1700.pt
-[play-html]: /home/mdt/文档/mylab/gomoku-model/web/gomoku-duel.html
+[config]: ../../runs/selfplay-line16-terminal200/config.json
+[summary]: ../../runs/selfplay-line16-terminal200/results-summary.json
+[train]: train.py#L237
+[states]: ../train_experience.py#L88
+[network]: model.py#L8
+[layers]: ../../models/networks.py#L37
+[line]: line_policy.py#L27
+[optimizer]: train.py#L213
+[proofs]: proofs.py#L119
+[search]: search.py#L32
+[policy-target]: proofs.py#L43
+[play]: train.py#L57
+[symmetry]: ../train_experience.py#L131
+[loss]: train.py#L114
+[parallel]: parallel.py#L77
+[switch]: ../../runs/selfplay-line16-terminal200/parallel-switch.json
+[log]: ../../runs/selfplay-line16-terminal200/training.log
+[shape]: ../../runs/selfplay-line16-terminal200/run-shape.js
+[viewer]: ../../runs/selfplay-line16-terminal200/index.html?plan=1750#round-history
+[chart]: ../../runs/selfplay-line16-terminal200/training-loss.png
+[duels]: ../../runs/selfplay-line16-terminal200/round-50-vs-1700.json
+[arena]: ../train_experience.py#L264
+[ranks]: ../../runs/selfplay-line16-terminal200/block-rank-final.json
+[frozen]: ../../runs/selfplay-line16-terminal200/study-evaluation/frozen-1700-proof-summary.json
+[duel-html]: ../../web/gomoku-duel.html#L489
+[checkpoint]: ../../runs/selfplay-line16-terminal200/round-50.pt
+[starting-checkpoint]: ../../weights/selfplay-seed-1700.pt
+[play-html]: ../../web/gomoku-duel.html
