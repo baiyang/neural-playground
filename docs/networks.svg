@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">三种网络怎样从输入走到动作</title>
+  <desc id="desc">五子棋让两路按格相加得到落点。象棋用同一个 Transformer 的策略分提出候选，再按推演终点的估值比较。小恐龙从一组画面特征同时预测按键和回报，由按键概率选动作。</desc>
+  <style>
+    text { font: 16px "Noto Sans CJK SC","Microsoft YaHei",sans-serif; text-anchor: middle; fill: #20344b }
+    .h { font-weight: 700; font-size: 18px }
+    .num { font-weight: 700; font-size: 18px; fill: #1856a1 }
+    .left { text-anchor: start }
+    .teal { fill: #006b60; font-weight: 700 }
+    .purple { fill: #603c95; font-weight: 700 }
+    .white { fill: white }
+    .wire, .arrow { fill: none; stroke: #526e87; stroke-width: 2; stroke-linejoin: round }
+    .arrow { marker-end: url(#tip) }
+  </style>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526e87"/></marker>
+    <!-- 每一行表示一款游戏的决策过程。 -->
+  </defs>
+  <rect width="800" height="450" rx="12" fill="white"/>
+  <g class="h">
+    <text x="93" y="35" class="h">看到什么</text>
+    <text x="392" y="35" class="h">信息怎样流动</text>
+    <text x="702" y="35" class="h">怎样做决定</text>
+  </g>
+  <path d="M18 175H782M18 310H782" fill="none" stroke="#cfdae5"/>
+  <rect x="16" y="65" width="154" height="81" rx="9" fill="#eff4f9"/>
+  <text x="93" y="97" class="h">五子棋</text><text x="93" y="126">3 张棋盘图</text>
+  <path class="arrow" d="M170 105H201V78H230"/><path class="arrow" d="M201 105V133H230"/>
+  <rect x="232" y="56" width="243" height="44" rx="8" fill="#e8f2ff"/>
+  <rect x="232" y="111" width="243" height="44" rx="8" fill="#e8f2ff"/>
+  <text x="354" y="84">卷积 → 256 个调整量</text><text x="354" y="139">线段 → 256 个局部分</text>
+  <path class="arrow" d="M475 78H506V105H531"/><path class="wire" d="M475 133H506V105"/>
+  <circle cx="555" cy="105" r="22" fill="#183452"/><path stroke="white" stroke-width="3" d="M544 105H566M555 94V116"/>
+  <text x="555" y="151">逐格相加</text>
+  <path class="arrow" d="M577 105H620"/>
+  <rect x="622" y="65" width="160" height="81" rx="9" fill="#006b60"/>
+  <text class="h white" x="702" y="97">比较空格</text><text class="white" x="702" y="126">下在最高分处</text>
+
+  <rect x="16" y="202" width="154" height="81" rx="9" fill="#eff4f9"/>
+  <text x="93" y="234" class="h">中国象棋</text><text x="93" y="263">棋盘、棋路、历史</text>
+  <path class="arrow" d="M170 242H199"/>
+  <rect x="201" y="202" width="166" height="81" rx="9" fill="#183452"/>
+  <text x="284" y="234" class="h white">Transformer</text><text x="284" y="263" class="white">6 层共享编码器</text>
+  <path class="arrow" d="M367 242H388V215H407"/><path class="arrow" d="M388 242V270H407"/>
+  <rect x="409" y="193" width="171" height="44" rx="8" fill="#eaf8f4"/>
+  <rect x="409" y="248" width="171" height="44" rx="8" fill="#f3effc"/>
+  <text x="494" y="221" class="teal">策略分 → 挑走法</text><text x="494" y="276" class="purple">估值 → 评棋路</text>
+  <path class="arrow" d="M580 215H620"/><path class="arrow" d="M580 270H620"/>
+  <rect x="622" y="202" width="160" height="81" rx="9" fill="#006b60"/>
+  <text x="702" y="234" class="h white">反复试走</text><text x="702" y="263" class="white">选最低分更高的招</text>
+
+  <rect x="16" y="337" width="154" height="81" rx="9" fill="#eff4f9"/>
+  <text x="93" y="369" class="h">小恐龙</text><text x="93" y="398">最近 4 帧画面</text>
+  <path class="arrow" d="M170 377H199"/>
+  <rect x="201" y="337" width="166" height="81" rx="9" fill="#183452"/>
+  <text x="284" y="369" class="h white">卷积 + 全连接</text><text x="284" y="398" class="white">256 个共享特征</text>
+  <path class="arrow" d="M367 377H388V350H407"/><path class="arrow" d="M388 377V405H407"/>
+  <rect x="409" y="328" width="171" height="44" rx="8" fill="#eaf8f4"/>
+  <rect x="409" y="383" width="171" height="44" rx="8" fill="#f3effc"/>
+  <text x="494" y="356" class="teal">3 个动作概率</text><text x="494" y="411" class="purple">1 个回报预测</text>
+  <path class="arrow" d="M580 350H620"/><path class="arrow" d="M580 405H620"/>
+  <rect x="622" y="328" width="160" height="44" rx="8" fill="#006b60"/>
+  <rect x="622" y="383" width="160" height="44" rx="8" fill="#f3effc"/>
+  <text class="white" x="702" y="356">取最高概率动作</text><text x="702" y="411" class="purple">训练时评估表现</text>
+</svg>

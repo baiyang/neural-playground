@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小恐龙何时起跳？ · 决策回放</title>
+  <link rel="stylesheet" href="../../docs/replay.css">
+  <style>
+    .layers figure { grid-template-rows: auto 155px auto }
+    .frames { align-self: center; display: grid; gap: 3px; width: min(100%,142px) }
+    .frames canvas { border: 1px solid var(--line) }
+    .layers figure:last-child canvas { max-width: 120px }
+    .scores { display: grid; gap: 8px; margin: 14px 0 8px }
+    .scores div { display: grid; grid-template-columns: 40px auto 72px; gap: 12px; align-items: center; color: var(--ink) }
+    .scores span { text-align: right }
+    .scores i { background: #d2e9e4; border-radius: 3px; overflow: hidden }
+    .scores em { display: block; background: #7fb9ad; height: 10px }
+    .scores .best em { background: var(--teal) }
+    .scores .best { color: var(--teal); font-weight: 700 }
+    .branch .metric { font-size: 32px; margin-top: 9px }
+    @media(max-width: 800px) {
+      .layers { display: grid; grid-template-columns: 1fr; gap: 20px }
+      .layers figure { display: grid; grid-template-columns: 19% 39% 38%; grid-template-rows: auto; gap: 2%; align-items: center }
+      .layers figure + figure::before { content: "↓"; left: 37%; top: -23px; font-size: 16px }
+      .layers figure:last-child canvas { max-width: 65px }
+      .layers figcaption { line-height: 1.45 }
+      .layers figcaption b { white-space: nowrap }
+      .frames { max-width: 100px }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <nav aria-label="游戏切换">
+    <strong>决策回放</strong>
+    <a href="../../gomoku/docs/replay.html">五子棋</a>
+    <a href="../../xiangqi-ai/docs/replay.html">中国象棋</a>
+    <a href="../../dino-ai/docs/replay.html" aria-current="page">小恐龙</a>
+    <a href="network.svg" target="_blank" rel="noopener">结构总图 ↗</a>
+  </nav>
+  <noscript>请在浏览器中启用 JavaScript，或打开结构总图。</noscript>
+  <header class="toolbar">
+    <div><h1>小恐龙何时起跳？</h1><p>第 131,072 步权重 · 每次选概率最高的动作</p></div>
+    <div class="controls" id="steps" role="group" aria-label="选择决策步"></div>
+  </header>
+  <article>
+    <div class="row">
+      <h2>四帧画面经过三层卷积，压成 256 个数</h2>
+      <span class="key">卷积响应从弱到强</span>
+    </div>
+    <div class="layers" id="layers">
+      <figure>
+        <h3>输入</h3>
+        <div class="frames"><canvas></canvas><canvas></canvas><canvas></canvas><canvas></canvas></div>
+        <figcaption><b>4 × 64 × 256</b>上旧下新</figcaption>
+      </figure>
+    </div>
+    <p class="muted">卷积 3 的 64 张小图各有 4 × 28 个数。展平后共 7,168 个数，再由全连接层组合成 256 个共享特征。</p>
+    <div class="split"></div>
+    <div class="branches">
+      <section class="branch">
+        <div class="row"><h2>策略头 · 现在按什么键？</h2><small>256 → 3</small></div>
+        <div class="scores" id="scores"></div>
+      </section>
+      <section class="branch">
+        <div class="row"><h2>价值头 · 还能拿多少奖励？</h2><small>256 → 1</small></div>
+        <div id="value" class="metric"></div>
+        <p>这是预计的累计折扣奖励。训练时用它和后续表现比较。按键只看策略头。</p>
+      </section>
+    </div>
+    <div class="verdict" id="decision" aria-live="polite"></div>
+  </article>
+  <details>
+    <summary>这些颜色和数字是怎么来的？</summary>
+    <p>输入按通道 × 高 × 宽标注。灰图把每块 4×4 像素的亮度取平均以便展示，模型读完整画面。每次决策后移去最旧的一帧，加入最新的一帧。</p>
+    <p>蓝图取各层 ReLU 后所有通道的平均值。全连接层的 256 个值按顺序排成 16×16 便于阅读，位置不再对应画面。每一层在三步间共用色阶，颜色深浅不能跨层比较，也不能直接说明起跳原因。</p>
+    <p id="source"></p>
+  </details>
+  <footer>离线样例 · 采样自 weights/visual-ppo.zip · 训练、奖励和 PPO 损失见 dino-ai/README.md</footer>
+</main>
+<script src="trace.js"></script>
+<script src="../../docs/replay.js"></script>
+<script>
+function render(index) {
+  const samples = trace.samples;
+  const sample = samples[index];
+  choose("steps", samples.map(s => "第 " + s.step + " 步"), index, render);
+  document.querySelectorAll(".frames canvas").forEach((canvas, i) => {
+    paint(canvas, [64, 16, sample.frames[i]], true);
+  });
+  showLayers(sample.maps, ["卷积 1", "卷积 2", "卷积 3", "全连接"], [
+    "<b>32 × 15 × 63</b>8×8 · 步长 4", "<b>64 × 6 × 30</b>4×4 · 步长 2",
+    "<b>64 × 4 × 28</b>3×3 · 步长 1", "<b>7,168 → 256</b>两路共用"
+  ]);
+  const p = sample.p;
+  const actions = ["松开", "跳跃", "下蹲"];
+  const best = p.indexOf(Math.max(...p));
+  get("scores").innerHTML = actions.map((name, i) =>
+    '<div class="' + (i === best ? "best" : "") + '">' + name +
+    '<i><em style="width:' + percent(p[i]) + '"></em></i><span>' + percent(p[i]) + '</span></div>'
+  ).join("");
+  get("value").textContent = fixed(sample.value, 2);
+  const change = index === 0 ? "跳跃概率为 " + percent(p[1]) :
+    "跳跃概率从 " + percent(samples[index-1].p[1]) + " 变成 " + percent(p[1]);
+  const held = index > 0 && samples[index-1].p.indexOf(Math.max(...samples[index-1].p)) === best;
+  const action = ["松开按键", (held ? "继续按住" : "按下") + " ↑", "按下 ↓"][best];
+  get("decision").innerHTML = "<b>第 " + sample.step + " 步 · " + action + "</b>" +
+    change + "。三个动作中，「" + actions[best] + "」排在第一位。";
+}
+get("source").textContent = "使用 Chrome " + trace.chrome +
+  "，种子 10000，固定时钟，从完整开局的第一次模型决策开始计数。";
+render(1);
+</script>
+</body>
+</html>

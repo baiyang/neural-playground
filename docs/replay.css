@@ -1,0 +1,105 @@
+* { box-sizing: border-box }
+:root {
+  --ink: #182e44; --muted: #536981; --line: #d7e2eb; --blue: #155ba6;
+  --teal: #006b5c; --purple: #7040a4; --warm: #aa4b04;
+}
+body {
+  margin: 0; background: #f4f7fa; color: var(--ink); font: 15px/1.6 system-ui, "Microsoft YaHei", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+main { max-width: 1152px; margin: auto; padding: 0 32px 36px }
+nav,.row,.toolbar,.key,.controls { display: flex; align-items: center; flex-wrap: wrap }
+nav { gap: 24px; border-bottom: 1px solid var(--line); min-height: 62px }
+nav strong { margin-right: 12px; letter-spacing: .1em }
+a { color: var(--blue); text-decoration: none }
+nav a { color: var(--muted) }
+nav a:last-child { margin-left: auto }
+nav a[aria-current] { font-weight: 700; color: var(--blue) }
+a:hover { text-decoration: underline }
+.row,.toolbar { justify-content: space-between; gap: 12px }
+.toolbar { margin: 26px 0 20px }
+h1,h2,h3,p,figure { margin: 0 }
+h1 { font-size: clamp(24px, 3.25vw, 32px); line-height: 1.35; letter-spacing: -.02em }
+h2 { font-size: 18px }
+h3 { font-size: 16px }
+small,.muted,footer,figcaption,details { color: var(--muted); font-size: 14px }
+.toolbar p { color: var(--muted); margin-top: 6px }
+.controls { gap: 7px }
+button {
+  font: inherit; font-weight: 550; color: var(--ink); border: 1px solid #c6d4e0;
+  background: white; border-radius: 8px; padding: 8px 15px; cursor: pointer; min-height: 44px;
+}
+button:hover { border-color: var(--blue); color: var(--blue) }
+button[aria-pressed="true"] { background: #184267; color: white; border-color: #184267 }
+:focus-visible { outline: 3px solid #d7801e; outline-offset: 3px }
+article { background: white; border: 1px solid var(--line); border-radius: 16px; padding: 24px }
+.key { gap: 6px; font-size: 13px; color: var(--muted) }
+.key::before { content: ""; width: 70px; height: 9px; border-radius: 3px; background: linear-gradient(90deg,#f0f6fc,#458fd2,#123f7e) }
+.blue,figcaption b { color: var(--blue) }
+.teal { color: var(--teal) }
+.purple { color: var(--purple) }
+.warm { color: var(--warm) }
+.metric { font-size: 24px; font-weight: 700; letter-spacing: -.025em; line-height: 1.4 }
+.layers { display: flex; gap: 28px; margin: 20px 0 12px; align-items: stretch }
+.layers figure { flex: 1; min-width: 0; position: relative; display: grid; justify-items: center; text-align: center; align-content: start; gap: 6px }
+.layers figure + figure::before { position: absolute; left: -25px; top: 44%; width: 22px; content: "→"; color: #67819a; font-size: 19px }
+.layers canvas { width: 100%; image-rendering: pixelated; display: block }
+.layers b,.layers small { display: block }
+.map { align-self: center; width: 100%; display: grid; place-items: center }
+.map canvas { box-shadow: 0 0 0 1px #dde8f2 }
+.split { margin: 12px 0; position: relative; height: 30px }
+.split::before { content: ""; position: absolute; left: 50%; border-left: 2px solid #9cb2c7; height: 15px }
+.split::after { content: ""; position: absolute; left: 25%; width: 50%; top: 14px; height: 16px;
+  border: 2px solid #9cb2c7; border-bottom: none; border-radius: 10px 10px 0 0 }
+.branches { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0,1fr)) }
+.branch { background: #edf8f5; padding: 17px 22px; border-radius: 12px; color: var(--teal) }
+.branch + .branch { background: #f4f0fc; color: var(--purple) }
+.branch p { color: var(--ink); margin-top: 6px }
+.branch small { color: inherit; font-weight: 500 }
+.verdict { background: #eaf3fc; padding: 14px 18px; margin-top: 16px; border-radius: 10px }
+.verdict b { color: var(--blue); margin-right: 10px }
+details { margin-top: 16px; border-bottom: 1px solid var(--line); padding: 0 4px 14px }
+summary { cursor: pointer; width: fit-content; color: var(--ink); font-weight: 600; padding: 5px 0 }
+details p { margin: 6px 0 }
+footer { margin-top: 16px; padding: 0 4px }
+.with-board { display: grid; grid-template-columns: 210px minmax(0,1fr); align-items: center; gap: 34px }
+.board { text-align: center; position: relative }
+.board svg { display: block; width: 100%; margin: auto; max-width: 265px }
+.board::after { content: "→"; position: absolute; right: -27px; top: 46%; color: #69849b; font-size: 20px }
+@media(max-width: 980px) {
+  main { padding: 0 20px 28px }
+  article { padding: 18px }
+  .layers { gap: 22px }
+  .layers figure + figure::before { left: -21px }
+  .with-board { grid-template-columns: 172px minmax(0,1fr); gap: 26px }
+  .board::after { right: -23px }
+  .branch { padding: 16px }
+  .branches { gap: 12px }
+}
+@media(max-width: 800px) {
+  .with-board,.branches { grid-template-columns: 1fr }
+  .board svg { max-width: 200px }
+  .with-board { gap: 28px }
+  .board::after { content: "↓"; top: 100%; left: 0; right: 0 }
+  .split { height: 0; margin: 16px 0; border-bottom: 1px solid var(--line) }
+  .split::before,.split::after { display: none }
+  nav { gap: 16px }
+  .toolbar { margin: 18px 0 14px }
+}
+@media(max-width: 580px) {
+  body { font-size: 14px }
+  main { padding: 0 12px 24px }
+  article { padding: 15px 12px; border-radius: 12px }
+  nav { gap: 12px; min-height: 50px; font-size: 13px }
+  nav strong { display: none }
+  h2 { font-size: 16px }
+  .branch { padding: 13px }
+  button { padding: 7px 10px }
+  .controls { gap: 6px }
+  .row { gap: 6px }
+  .layers { gap: 14px }
+  .layers figure + figure::before { left: -14px; width: 14px; font-size: 14px; top: 40% }
+  .layers h3,.layers figcaption,.layers small { font-size: 12px }
+  .verdict { padding: 12px }
+  .metric { font-size: 21px }
+}

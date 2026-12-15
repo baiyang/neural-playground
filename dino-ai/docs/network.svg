@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="548" viewBox="0 0 900 548" lang="zh-CN" role="img" aria-labelledby="title description">
+  <title id="title">从最近四帧到按下跳跃键</title>
+  <desc id="description">第 127 步。三层卷积后展平为 7168 维，全连接输出的 256 个特征同时交给策略头和价值头。策略头给跳跃 59.60% 的概率，价值头估计回报 15.15。</desc>
+  <style>
+    text { font: 16px "Noto Sans CJK SC","Microsoft YaHei",sans-serif; text-anchor: middle; fill: #182e44 }
+    .head { font-size: 21px; font-weight: 700 }
+    .strong { font-size: 18px; font-weight: 700 }
+    .sub { fill: #52677c; font-size: 15px }
+    .left { text-anchor: start }
+    .right { text-anchor: end }
+    .blue { fill: #155aa8; font-weight: 700 }
+    .teal { fill: #006b5c; font-weight: 700 }
+    .purple { fill: #7040a4; font-weight: 700 }
+    .link, .arrow { fill: none; stroke: #506883; stroke-width: 2; stroke-linejoin: round }
+    .arrow { marker-end: url(#end) }
+  </style>
+  <defs>
+    <marker id="end" refX="7" refY="5" markerWidth="9" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L7 5 1 9" stroke="#506883" stroke-width="2" fill="none"/></marker>
+    <pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#e9f4ff"/><path d="M0 8V0H8" fill="none" stroke="#84b9e1" stroke-width="1.3"/>
+    </pattern>
+    <g id="frame" stroke="#597085" fill="#fff">
+      <rect width="120" height="32"/><path d="M3 26H117M18 25V17H24V25" fill="#94aabb"/>
+    </g>
+    <g id="map" stroke="#337dc4"><rect width="80" height="24" fill="url(#grid)"/></g>
+    <g id="stack">
+      <use xlink:href="#map" x="24" y="-24"/><use xlink:href="#map" x="20" y="-20"/>
+      <use xlink:href="#map" x="16" y="-16"/><use xlink:href="#map" x="12" y="-12"/>
+      <use xlink:href="#map" x="8" y="-8"/><use xlink:href="#map" x="4" y="-4"/>
+      <use xlink:href="#map"/><rect x="16" y="8" width="16" height="8" fill="#3183d7"/>
+    </g>
+    <g id="deep"><use xlink:href="#stack" x="24" y="-24"/><use xlink:href="#stack"/></g>
+    <pattern id="vector" width="16" height="6" patternUnits="userSpaceOnUse">
+      <rect width="16" height="4.7" fill="#397bc3"/>
+    </pattern>
+    <g id="node" fill="#276eb7">
+      <circle r="5"/><circle cy="18" r="5"/><circle cy="36" r="5"/><circle cy="54" r="5"/>
+    </g>
+  </defs>
+  <rect width="900" height="548" rx="16" fill="#f9fbfe"/>
+  <text x="24" y="37" class="head left">第 127 步　从四帧画面到一次跳跃</text>
+  <text x="876" y="36" class="sub right">通道 × 高 × 宽　·　形状示意</text>
+  <path d="M24 55H876" stroke="#cfdae7"/>
+  <text x="90" y="91" class="strong">四帧灰度图</text>
+  <text x="260" y="91" class="strong">卷积 1</text>
+  <text x="428" y="91" class="strong">卷积 2</text>
+  <text x="594" y="91" class="strong">卷积 3</text>
+  <text x="725" y="91" class="strong">展平</text>
+  <text x="835" y="91" class="strong">全连接</text>
+  <g transform="matrix(.79 .20 -.46 .82 32 138)">
+    <use xlink:href="#frame" x="18" y="-36"/><rect x="87" y="-24" width="7" height="14" fill="#d87523"/>
+    <use xlink:href="#frame" x="12" y="-24"/><rect x="74" y="-12" width="7" height="14" fill="#d87523"/>
+    <use xlink:href="#frame" x="6" y="-12"/><rect x="61" y="0" width="7" height="14" fill="#d87523"/>
+    <use xlink:href="#frame"/><rect x="48" y="12" width="7" height="14" fill="#d87523"/>
+  </g>
+  <use xlink:href="#stack" transform="matrix(1 .25 -.55 1 207 140)"/>
+  <use xlink:href="#deep" transform="matrix(.71 .18 -.41 1.09 378 151)"/>
+  <use xlink:href="#deep" transform="matrix(.64 .17 -.38 1.05 548 151)"/>
+  <rect x="717" y="108" width="16" height="84" fill="url(#vector)"/>
+  <g transform="translate(814 114)">
+    <path d="M0 72L42 63 0 54M0 36L42 63 0 0M0 0L42 9 0 18 42 27 0 36 42 45 0 54 42 9 0 36M0 0L42 45 0 18M0 54L42 27 0 0" stroke="#6894c4" fill="none"/>
+    <use xlink:href="#node"/><use xlink:href="#node" y="18"/><use xlink:href="#node" x="42" y="9"/>
+  </g>
+  <path class="arrow" d="M149 151H186"/><path class="arrow" d="M327 151H362"/>
+  <path class="arrow" d="M494 151H530"/><path class="arrow" d="M651 151H706"/>
+  <path class="arrow" d="M742 151H799"/>
+  <g>
+    <text x="90" y="220" class="blue">4 × 64 × 256</text><text x="90" y="245" class="sub">从旧到新</text>
+    <text x="260" y="220" class="blue">32 × 15 × 63</text><text x="260" y="245" class="sub">8×8 · 步长 4</text>
+    <text x="428" y="220" class="blue">64 × 6 × 30</text><text x="428" y="245" class="sub">4×4 · 步长 2</text>
+    <text x="594" y="220" class="blue">64 × 4 × 28</text><text x="594" y="245" class="sub">3×3 · 步长 1</text>
+    <text x="725" y="220" class="blue">7,168</text><text x="725" y="245" class="sub">排成一列</text>
+    <text x="835" y="220" class="blue">256</text><text x="835" y="245" class="sub">共享特征</text>
+  </g>
+  <text class="sub left" x="25" y="283">卷积和全连接后都用 ReLU 把负数置零</text>
+  <path class="arrow" d="M835 257V303H242V330"/><path class="arrow" d="M670 303V330"/>
+  <circle cx="670" cy="303" r="4" fill="#506883"/>
+  <text x="657" y="289" class="blue">同一组 256 个数交给两路</text>
+  <rect x="24" y="340" width="435" height="186" rx="13" fill="#e4f5ef"/>
+  <text x="242" y="371" class="strong teal">策略头　256 → 3　·　Softmax</text>
+  <g fill="#c8e7dd"><rect x="122" y="389" width="223" height="13"/><rect x="122" y="417" width="223" height="13"/><rect x="122" y="445" width="223" height="13"/></g>
+  <g fill="#66ac9a"><rect x="122" y="389" width="82.93" height="13"/><rect x="122" y="417" width="132.91" height="13" fill="#00836c"/><rect x="122" y="445" width="7.16" height="13"/></g>
+  <text x="79" y="402">松开</text><text x="79" y="430" class="teal">跳跃</text><text x="79" y="458">下蹲</text>
+  <text x="423" y="402" class="right">37.19%</text><text x="423" y="430" class="right teal">59.60%</text><text x="423" y="458" class="right">3.21%</text>
+  <text x="242" y="503" class="head teal">跳跃概率最高　→　按下 ↑</text>
+  <rect x="475" y="340" width="401" height="186" rx="13" fill="#f0ebfc"/>
+  <text x="676" y="371" class="strong purple">价值头　256 → 1</text>
+  <text x="676" y="414">预计从现在起的累计折扣奖励</text>
+  <text x="676" y="457" class="purple" style="font-size:32px">15.15</text>
+  <text x="676" y="503">训练时和后续表现比较</text>
+</svg>
