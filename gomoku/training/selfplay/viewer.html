@@ -1,26 +1,19 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>五子棋 · 纯策略自博弈</title>
+<title>五子棋 · 一步成五自博弈</title>
 <style>
-:root{font-family:"Source Sans 3","Noto Sans CJK SC",sans-serif;color:#21342f;background:#f5f4ed;font-variant-numeric:tabular-nums}*{box-sizing:border-box}body{max-width:1100px;margin:0 auto;padding:30px 24px 50px}header{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid #376954;gap:10px}h1{font-size:clamp(21px,4vw,34px);margin:0 0 13px}h2{font-size:20px;margin:0 0 14px}p{line-height:1.6}main{display:grid;grid-template-columns:minmax(260px,1.08fr) minmax(250px,1fr);gap:32px;margin:24px 0}fieldset{border:0;padding:0;margin:0}button,select,input{font:inherit;accent-color:#32725c}button,select{background:#fffdf7;border:1px solid #9ba99a;color:inherit;border-radius:5px;padding:4px 8px}button{cursor:pointer}button:disabled{opacity:.45}.control{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}input[type=range]{flex:1;min-width:90px}.board{display:grid;grid-template-columns:1.35em repeat(8,1fr);grid-template-rows:repeat(8,1fr) 1.4em;aspect-ratio:1.06;user-select:none}.label{display:grid;place-items:center;font-size:13px;color:#516357}.cell{background-color:#dfbc81;background-image:linear-gradient(90deg,transparent calc(50% - .5px),#987c53 50%,transparent calc(50% + .8px)),linear-gradient(transparent calc(50% - .5px),#987c53 50%,transparent calc(50% + .8px));display:grid;place-items:center}.stone{display:grid;place-items:center;border-radius:100%;width:74%;aspect-ratio:1;font-size:clamp(10px,1.4vw,16px);font-weight:bold}.black{background:#24342f;color:white}.white{background:#faf8ed;color:#30443d;box-shadow:inset 0 0 0 1px #a99f85}.last{outline:3px solid #bc501f;outline-offset:1px}.stats{color:#345b49;font-weight:600}#choices{padding:0;list-style:none}#choices li{margin:6px 0;background:linear-gradient(90deg,#d8e5d9 var(--width),transparent 0);padding:4px 7px}.muted{color:#59685d;font-size:14px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:right;border-bottom:1px solid #cfd7ca;padding:7px 3px}th:first-child,td:first-child{text-align:left}.scroll{overflow-x:auto}#phase{white-space:nowrap;color:#1e694b}#score{line-height:1.7}@media(max-width:700px){main{grid-template-columns:1fr;gap:12px}body{padding:20px 14px}.board{max-width:480px}}
-.plots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:18px;margin:12px 0}.plots b{font-size:14px}.plots canvas{display:block;width:100%;height:155px}progress{display:block}.round-trends canvas{height:185px;cursor:crosshair}.round-trends output{color:#496258;font-weight:500;margin-left:.4em}.chart-key{font-size:12px;margin-right:12px}.chart-key::before{content:"";display:inline-block;width:.75em;height:.75em;margin-right:4px}.black-key::before{background:#3e5f50}.draw-key::before{background:#dca75f}.white-key::before{background:#c9d7ce}.trajectory canvas{display:block;width:100%;height:220px;cursor:crosshair}.stage-ranges{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px}.stage-range::before{display:inline-block;content:"";background:var(--stage-color);width:16px;height:4px;vertical-align:middle;margin-right:5px}.trajectory output{display:block;font-variant-numeric:tabular-nums;color:#345b49}h3{margin:18px 0 8px;font-size:17px}[hidden]{display:none!important}</style>
-<header><h1>五子棋 · 纯策略自博弈</h1><b id="phase">等待读取进度</b></header>
+:root{font-family:"Source Sans 3","Noto Sans CJK SC",sans-serif;color:#21342f;background:#f5f4ed;font-variant-numeric:tabular-nums}*{box-sizing:border-box}body{max-width:1100px;margin:0 auto;padding:30px 24px 50px}header{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid #376954;gap:10px}h1{font-size:clamp(21px,4vw,34px);margin:0 0 13px}h2{font-size:20px;margin:0 0 14px}p{line-height:1.6}main{display:grid;grid-template-columns:minmax(260px,1.08fr) minmax(250px,1fr);gap:32px;margin:24px 0}fieldset{border:0;padding:0;margin:0}button,select,input{font:inherit;accent-color:#32725c}button,select{background:#fffdf7;border:1px solid #9ba99a;color:inherit;border-radius:5px;padding:4px 8px}button{cursor:pointer}button:disabled{opacity:.45}.control{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}input[type=range]{flex:1;min-width:90px}.board{display:grid;grid-template-columns:1.35em repeat(8,1fr);grid-template-rows:repeat(8,1fr) 1.4em;aspect-ratio:1.06;user-select:none}.label{display:grid;place-items:center;font-size:13px;color:#516357}.cell{background-color:#dfbc81;background-image:linear-gradient(90deg,transparent calc(50% - .5px),#987c53 50%,transparent calc(50% + .8px)),linear-gradient(transparent calc(50% - .5px),#987c53 50%,transparent calc(50% + .8px));display:grid;place-items:center}.stone{display:grid;place-items:center;border-radius:100%;width:74%;aspect-ratio:1;font-size:clamp(10px,1.4vw,16px);font-weight:bold}.black{background:#24342f;color:white}.white{background:#faf8ed;color:#30443d;box-shadow:inset 0 0 0 1px #a99f85}.last{outline:3px solid #bc501f;outline-offset:1px}.stats{color:#345b49;font-weight:600}#choices{padding:0;list-style:none}#choices li{margin:6px 0;background:linear-gradient(90deg,#d8e5d9 var(--width),transparent 0);padding:4px 7px}.muted{color:#59685d;font-size:14px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:right;border-bottom:1px solid #cfd7ca;padding:7px 3px}th:first-child,td:first-child{text-align:left}.scroll{overflow-x:auto}#phase{white-space:nowrap;color:#1e694b}@media(max-width:700px){main{grid-template-columns:1fr;gap:12px}body{padding:20px 14px}.board{max-width:480px}}
+.plots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:18px;margin:12px 0}.plots b{font-size:14px}.plots canvas{display:block;width:100%;height:155px}progress{display:block}.round-trends canvas{height:185px;cursor:crosshair}.round-trends output{color:#496258;font-weight:500;margin-left:.4em}.chart-key{font-size:12px;margin-right:12px}.chart-key::before{content:"";display:inline-block;width:.75em;height:.75em;margin-right:4px}.black-key::before{background:#3e5f50}.draw-key::before{background:#dca75f}.white-key::before{background:#c9d7ce}h3{margin:18px 0 8px;font-size:17px}[hidden]{display:none!important}</style>
+<header><h1>五子棋 · 一步成五自博弈</h1><b id="phase">等待读取进度</b></header>
 <p id="shape" class="muted"></p><p id="status" aria-live="polite"></p><progress id="overall" aria-label="全程进度" style="width:100%;height:8px;accent-color:#376954"></progress><p class="muted" id="config"></p><a href="#round-history">查看训练损失 ↓</a>
 <main><section><div class="control"><label for="game">查看轮次</label><select id="game"><option value="live">实时 · 本轮第 1 盘</option></select></div>
 <div class="board" id="board" aria-label="自博弈棋盘"></div>
 <div class="control"><button id="prev" aria-label="上一步">←</button><input type="range" id="ply" min="0" max="0" value="0" aria-label="回放手数"><button id="next" aria-label="下一步">→</button><button id="latest">跟到最新手</button><button id="playRound">播放这一轮</button></div></section>
 <section><h2 id="move">开局</h2><p id="value"></p><p id="played" class="stats"></p><ul id="choices"></ul><p id="result"></p>
-<p class="muted">每手先让 CNN 对空格打分，再用树搜索试走。条形长度表示搜索分给该格的次数占比。<span id="sampling">每手选择搜索概率最高的空位，并列时随机选。</span></p></section></main>
+<p class="muted">CNN 先给空格打分，树搜索再检查双方的一步成五。条形长度表示访问次数占比。每手选择搜索概率最高的空位，并列时随机选。</p></section></main>
 <section id="step-history"><h2 id="curveTitle">轮内训练损失</h2><p id="learning"></p>
 <div class="plots"><div><b>策略损失</b><canvas id="policyChart" aria-label="策略损失随优化步数变化"></canvas></div></div>
 <p class="muted">横轴为本轮优化器更新次数。第 1 步和此后每 8 步记录一次最近最多 8 个批次的平均值。通过「查看轮次」可回放历史曲线。</p></section>
-<section id="block-report" hidden><h2>唯一必挡点排第一的比例</h2>
-<p id="block-status"></p><div class="plots">
-<div><b>8×8 · 原题</b><canvas id="rank-small" aria-label="8×8 必挡命中率百分比"></canvas></div>
-<div><b>16×16 · 相同棋形居中</b><canvas id="rank-center" aria-label="16×16 居中必挡命中率百分比"></canvas></div>
-<div><b>16×16 · 大盘原生题</b><canvas id="rank-native" aria-label="16×16 原生必挡命中率百分比"></canvas></div></div>
-<p class="muted">横轴为本段新增轮次，第 0 轮为起始模型。纵轴为 0～100%。每个空点由策略头直接评分，正确点必须严格高于所有其他空点才计入命中。</p>
-<p id="block-final" hidden><a href="block-rank-final.json">查看独立终测、边角复测和逐题分差</a></p></section>
 <section id="round-history"><h2>每轮学习记录</h2>
 <p id="history-note" class="muted"></p>
 <div class="control"><label for="history-round" id="round-label">轮次</label><input type="range" id="history-round" min="0" max="0" value="0"><button id="history-follow">跟随最新轮</button><button id="history-steps">看这轮的更新过程</button></div>
@@ -29,8 +22,7 @@
 </div><div class="plots round-trends">
 <div><b>自博弈结果 <output id="number-outcomes"></output></b><canvas id="round-outcomes" aria-label="每轮黑胜、和棋、白胜的比例"></canvas><span class="chart-key black-key">黑胜</span><span class="chart-key draw-key">和棋</span><span class="chart-key white-key">白胜</span></div>
 <div><b>生成的局面数 <output id="number-states"></output></b><canvas id="round-states" aria-label="每轮生成的训练局面数"></canvas></div>
-</div><p class="muted">横轴为累计轮次。点击图上的位置或拖动滑块，可查看对应轮的数据。本段仅优化策略损失。损失纵轴从 0 开始，超出刻度时自动扩展。</p></section>
-<section><h2>补充评测 · 96 种开局换色</h2><div id="score">完成全部训练后进行换色对弈。</div></section>
+</div><p class="muted">点击图上的位置或拖动滑块，可查看对应轮的数据。损失纵轴从 0 开始，超出刻度时自动扩展。</p></section>
 
 <script src="round_history.js"></script>
 <script>
@@ -50,39 +42,63 @@ function setBoardSize(size){
 }
 let follow=true, pos=0, seenRound=0, lastData=null, playback=null;
 function stopPlayback(){if(playback)clearInterval(playback.timer);playback=null}
-function draw(id, series, col, steps, color, fixedMax){
- const canvas=el(id),w=Math.max(160,canvas.clientWidth),h=canvas.clientHeight || 155,dpr=window.devicePixelRatio||1;
- canvas.width=w*dpr;canvas.height=h*dpr;const ctx=canvas.getContext("2d");ctx.scale(dpr,dpr);
- const left=38,right=w-14,top=14,bottom=h-24;
- const values=series.map(point=>point[col]);
- const max=fixedMax ?? window.roundHistory.lossAxisMax(col,Math.max(0,...values));
- const yAxis=v=>bottom-(bottom-top)*v/max;
- ctx.font="11px sans-serif";ctx.fillStyle="#53645a";ctx.strokeStyle="#c4cfc3";ctx.lineWidth=1;
- for(const ratio of [0,.25,.5,.75,1]){const v=max*ratio,y=yAxis(v);ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();ctx.fillText(String(Number(v.toFixed(3))),1,y+4)}
- ctx.fillText("0",left,bottom+18);ctx.textAlign="right";ctx.fillText(String(steps),right,bottom+18);
- if(!series.length)return;ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();
- for(const [i,point] of series.entries()){let x=left+(right-left)*point[0]/steps,y=yAxis(point[col]);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}
- ctx.stroke();let v=series.at(-1);ctx.fillStyle=color;ctx.beginPath();ctx.arc(left+(right-left)*v[0]/steps,yAxis(v[col]),3,0,Math.PI*2);ctx.fill()
+function drawLoss(series, steps) {
+  const canvas = el("policyChart");
+  const width = Math.max(160, canvas.clientWidth);
+  const height = canvas.clientHeight || 155;
+  const scale = window.devicePixelRatio || 1;
+  canvas.width = width * scale;
+  canvas.height = height * scale;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(scale, scale);
+
+  const left = 38, right = width - 14, top = 14, bottom = height - 24;
+  const losses = series.map(([, loss]) => loss);
+  const max = window.roundHistory.lossAxisMax(Math.max(0, ...losses));
+  const x = step => left + (right - left) * step / steps;
+  const y = loss => bottom - (bottom - top) * loss / max;
+  ctx.font = "11px sans-serif";
+  ctx.fillStyle = "#53645a";
+  ctx.strokeStyle = "#c4cfc3";
+  ctx.lineWidth = 1;
+  for (const ratio of [0, .25, .5, .75, 1]) {
+    const tick = max * ratio;
+    ctx.beginPath();
+    ctx.moveTo(left, y(tick));
+    ctx.lineTo(right, y(tick));
+    ctx.stroke();
+    ctx.fillText(String(Number(tick.toFixed(3))), 1, y(tick) + 4);
+  }
+  ctx.fillText("0", left, bottom + 18);
+  ctx.textAlign = "right";
+  ctx.fillText(String(steps), right, bottom + 18);
+  if (!series.length) return;
+
+  ctx.strokeStyle = "#287354";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (const [index, [step, loss]] of series.entries()) {
+    if (index === 0) ctx.moveTo(x(step), y(loss));
+    else ctx.lineTo(x(step), y(loss));
+  }
+  ctx.stroke();
+  const [step, loss] = series.at(-1);
+  ctx.fillStyle = "#287354";
+  ctx.beginPath();
+  ctx.arc(x(step), y(loss), 3, 0, Math.PI * 2);
+  ctx.fill();
 }
 function render(d){
  lastData=d;const c=d.config;
- setBoardSize(c.board_size||8);
- const initial=c.round_offset?"第 "+c.round_offset+" 轮":"初始模型";
- el("sampling").textContent="每手选择搜索概率最高的空位，并列时随机选。";
+ setBoardSize(c.board_size);
  el("phase").textContent=d.phase;
- el("config").textContent=boardSize+" × "+boardSize+" 自由五子棋 · "+(c.initial_weights?"自博弈续训":"随机初始化")+" · "+(c.policy_parameters||c.parameters).toLocaleString()+" 个策略参数 · 每手 "+c.simulations+" 次搜索 · 经验池最近 "+c.window+" 轮";
+ el("config").textContent=boardSize+" × "+boardSize+" 自由五子棋 · "+c.parameters.toLocaleString()+" 个策略参数 · 每手 "+c.simulations+" 次搜索 · 五格线段策略头 · 经验池最近 "+c.window+" 轮";
  el("status").textContent="第 "+d.round+" / "+c.rounds+" 轮　 本轮完赛 "+(d.completed||0)+" / "+c.games+" 盘　 已用 "+Math.floor(d.seconds/60)+" 分 "+Math.floor(d.seconds%60)+" 秒";
  if(d.phase==="自博弈"&&d.ply)el("status").textContent+="　并行批次第 "+d.ply+" 手，剩余 "+(c.games-d.completed)+" 盘进行中";
  if(d.rounds.length>=2 && d.round<c.rounds && d.phase!=="完成"){
    const minutes=Math.ceil(d.seconds/d.round*(c.rounds-d.round)/60);
    el("status").textContent+="　预计还需约 "+minutes+" 分钟";
  }
- const terminalOnly=c.search_mode==="terminal-only";
- const searchName={"terminal-only":"仅落子后判终局",immediate:"双方一步成五检查"}[c.search_mode]||"四手终局证明";
- el("config").textContent+=" · "+(c.selfplay_workers||1)+" 个自博弈进程 · 价值头停用 · "+searchName+" · 每手选搜索最高";
- if(c.policy_head==="line")el("config").textContent+=" · 五格线段策略头";
- const priorRounds=c.round_offset || 0;
- if(priorRounds)el("status").textContent+="　累计第 "+(priorRounds+d.round)+" 轮";
  el("overall").max=c.rounds;el("overall").value=d.rounds.length;
  const game=el("game");
  while(game.options.length-1<d.rounds.length){let r=game.options.length;game.add(new Option("第 "+r+" 轮 · 第 1 盘",String(r)))}
@@ -97,7 +113,7 @@ function render(d){
  el("move").textContent=step?"第 "+pos+" 手 · "+side+"棋 "+coord(step.move):"空棋盘 · 黑棋先行";
  el("value").textContent=step?"策略头原先首选 "+coord(step.prior_move)+"。搜索中的未知局面按中性值处理。":"向右拖动回放条，查看每步的策略输出和搜索记录。";
  el("played").textContent=step?"实走 "+coord(step.move)+"，获得 "+step.played_visits+" / "+c.simulations+" 次访问。":"";
- if(step?.target!==undefined)el("played").textContent+=" 策略训练目标 "+(100*step.target).toFixed(1)+"%"+(terminalOnly?"。":"，已证败 "+step.proven_losses+" 个首着。");
+ if(step?.target!==undefined)el("played").textContent+=" 策略训练目标 "+(100*step.target).toFixed(1)+"%。";
  el("choices").replaceChildren();
  if(step)for(const [a,n] of step.top){const li=document.createElement("li");li.style.setProperty("--width",(100*n/c.simulations)+"%");li.textContent=coord(a)+"　"+n+" 次";el("choices").append(li)}
  const result=data.result;
@@ -111,10 +127,10 @@ function render(d){
  el("playRound").disabled=!d.rounds[selected-1];
  const latest=visible.at(-1);
  el("learning").textContent=latest?(previous?"当前第 "+selected+" 轮尚无更新记录。上一轮已更新 ":"已更新 ")+latest[0]+" / "+c.steps+" 步　近期策略损失 "+latest[1].toFixed(4)+(game.value==="live"&&d.pool?"　经验池 "+d.pool+" 个局面":""):(playback?"回放自博弈中，棋盘展示本轮第 1 盘。":d.rounds[selected-1]?"该轮的平均损失可在下方「每轮学习记录」中查看。":"本轮正在采集对局。棋局结束后，按搜索给出的策略目标更新权重。");
- draw("policyChart",visible,1,c.steps,"#287354");
- const shape=d.rounds.at(-1);if(shape?.mean_plies!==undefined)el("shape").textContent="累计第 "+(priorRounds+shape.round)+" 轮 · 最近一轮平均 "+shape.mean_plies.toFixed(1)+" 手 · 第 9 手结束 "+(100*shape.nine/c.games).toFixed(1)+"%";
+ drawLoss(visible,c.steps);
+ const latestRound=d.rounds.at(-1);
+ if(latestRound)el("shape").textContent="已完成 "+latestRound.round+" 轮 · 最近一轮平均 "+latestRound.mean_plies.toFixed(1)+" 手";
  window.roundHistory.update(d);
- if(d.evaluation){const e=d.evaluation;el("score").replaceChildren();for(const [label,v] of [["直接落子，对"+initial,e.direct_initial],["直接落子，对监督经验版",e.direct_experience],["双方同预算搜索，对"+initial,e.search_initial]]){if(!v)continue;const p=document.createElement("div");p.textContent=label+"："+v.WDL.join(" / ")+"（胜 / 和 / 负）";el("score").append(p)}}
 }
 el("history-steps").onclick=()=>{
  const r=Number(el("history-round").value);
@@ -139,28 +155,6 @@ el("playRound").onclick=()=>{
    render(lastData);
  },350);
 };
-function pollRanks(){
- const feed=document.querySelector('meta[name="block-rank-feed"]');if(!feed)return;
- const tag=document.createElement("script");tag.src=feed.content+"?t="+Date.now();
- tag.onload=()=>{
-   tag.remove();const data=window.blockRanks,latest=data.rounds.at(-1);
-   el("block-report").hidden=false;
-   const groups=[["small","小盘","#34596c"],["center","大盘居中","#287354"],["native","大盘原生","#af5c30"]];
-   function paint(){
-     for(const [key,,color] of groups){
-       const series=data.rounds.map(r=>[r.round,100*r[key].block.first/r[key].block.total]);
-       draw("rank-"+key,series,1,data.planned,color,100);
-     }
-   }
-   paint();window.onresize=paint;
-   el("block-status").textContent="第 "+latest.round+" 轮　"+groups.map(([k,label])=>{
-     const b=latest[k].block;return label+" "+b.first+"/"+b.total;
-   }).join("　·　");
-   el("block-final").hidden=!data.final;
-   if(!data.final)setTimeout(pollRanks,5000);
- };tag.onerror=()=>{tag.remove();setTimeout(pollRanks,5000)};document.head.append(tag);
-}
-pollRanks();
 function poll(){let s=document.createElement("script");s.src="progress.js?t="+Date.now();s.onload=()=>{s.remove();render(window.gomokuProgress);if(window.gomokuProgress.phase!=="完成")setTimeout(poll,1200)};s.onerror=()=>{s.remove();el("phase").textContent="等待读取 progress.js";setTimeout(poll,2000)};document.head.append(s)}
 poll();
 </script></html>

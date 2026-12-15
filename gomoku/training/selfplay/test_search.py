@@ -5,16 +5,20 @@ from unittest.mock import patch
 import numpy as np
 import torch
 
+from models.board import five_cell_windows
+from training.selfplay.line_policy import line_geometry
 from training.selfplay.model import SelfPlayCNN
 from training.selfplay.search import run_search
-from training.selfplay.line_policy import line_geometry
-from models.board import five_cell_windows
-from training.train_experience import finished
 
 
 def uniform(model, boards, last):
     legal = (boards == 0).astype(np.float32)
     return legal / legal.sum(1, keepdims=True)
+
+
+def has_five(boards, side):
+    windows = np.array(list(five_cell_windows(8)))
+    return (boards[:, windows] == side).all(2).any()
 
 
 class SearchTest(unittest.TestCase):
@@ -49,16 +53,6 @@ class SearchTest(unittest.TestCase):
                 self.assertGreater(model.line.encoder[0].weight.grad.abs().sum().item(), 0)
                 self.assertEqual(model(x).shape, (1,64))
 
-    def test_loads_policy_from_the_original_checkpoint_format(self):
-        model = SelfPlayCNN()
-        state = dict(model.state_dict())
-        state["value.3.weight"] = torch.randn(32, 256)
-        loaded = SelfPlayCNN.from_weights(state)
-        self.assertEqual(sum(p.numel() for p in loaded.parameters()), 10262)
-        for size in (8, 16):
-            x = torch.rand(2, 3, size, size)
-            torch.testing.assert_close(model(x), loaded(x), rtol=0, atol=0)
-
     @patch("training.selfplay.search.policy_prior", side_effect=uniform)
     def test_terminal_win_and_batch_isolation(self, evaluate):
         # 相同棋形分别放在第 1 行和第 2 行；合法格子的先验完全相同。
@@ -73,13 +67,13 @@ class SearchTest(unittest.TestCase):
         for call in evaluate.call_args_list[1:]:
             _, children, moves = call.args
             self.assertTrue((children[np.arange(len(children)), moves] == -1).all())
-            self.assertFalse(finished(children, -1).any())
+            self.assertFalse(has_five(children, -1))
 
     @patch("training.selfplay.search.policy_prior", side_effect=uniform)
     def test_draw_skips_terminal_network_call(self, evaluate):
         r, c = np.indices((8, 8))
         board = np.where((r + c // 2) % 2, 1, -1).astype(np.int8).reshape(1, 64)
-        self.assertFalse(finished(board, 1).any() or finished(board, -1).any())
+        self.assertFalse(has_five(board, 1) or has_five(board, -1))
         move = int(np.flatnonzero(board[0] == 1)[-1])
         board[0, move] = 0
         counts = run_search(None, board, np.array([63]), 16).visits
@@ -87,34 +81,12 @@ class SearchTest(unittest.TestCase):
         self.assertEqual(evaluate.call_count, 1)
 
     @patch("training.selfplay.search.policy_prior", side_effect=uniform)
-    def test_terminal_only_requires_the_winning_move_to_be_played(self, _evaluate):
-        board = np.zeros((1, 64), dtype=np.int8)
-        board[0, 8:12] = 1
-        last = np.array([25])
-        board[0, last] = -1
-        with (
-            patch("training.selfplay.search.probe_terminal_root", side_effect=AssertionError),
-            patch("training.selfplay.search.probe_replies", side_effect=AssertionError),
-            patch("training.selfplay.search.outcome", side_effect=AssertionError),
-        ):
-            first = run_search(None, board, last, 1, search_mode="terminal-only")
-            explored = run_search(None, board, last, 64, search_mode="terminal-only")
-        self.assertEqual(first.policy.argmax(1).item(), 0)
-        self.assertEqual(first.visits[0, 12], 0)
-        self.assertEqual(explored.policy.argmax(1).item(), 12)
-        self.assertEqual(explored.proofs[0, 12], 1)
-
-    @patch("training.selfplay.search.policy_prior", side_effect=uniform)
-    def test_immediate_check_blocks_or_wins_without_four_ply_probes(self, _evaluate):
+    def test_immediate_check_blocks_or_wins(self, _evaluate):
         boards = np.zeros((3, 64), dtype=np.int8)
         boards[:, 9:13] = -1
         boards[:2, 8] = 1
         boards[1, 24:28] = 1
-        with (
-            patch("training.selfplay.search.probe_terminal_root", side_effect=AssertionError),
-            patch("training.selfplay.search.probe_replies", side_effect=AssertionError),
-        ):
-            result = run_search(None, boards, np.full(3, 12), 8, search_mode="immediate")
+        result = run_search(None, boards, np.full(3, 12), 8)
         np.testing.assert_array_equal(result.policy[:2].argmax(1), [13, 28])
         np.testing.assert_array_equal(result.policy[[0, 1], [13, 28]], [1., 1.])
         self.assertEqual(result.proofs[0, 0], -1)
