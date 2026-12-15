@@ -1,8 +1,19 @@
 """共享卷积与五格线段策略头。"""
 from torch import nn
 
-from models.networks import CNN
 from training.selfplay.line_policy import LinePolicy
+
+
+class ConvBlock(nn.Module):
+    def __init__(self, channels):
+        super().__init__()
+        self.conv1 = nn.Conv2d(channels, channels, 3, padding=1)
+        self.relu1 = nn.ReLU()
+        self.conv2 = nn.Conv2d(channels, channels, 3, padding=1)
+        self.relu2 = nn.ReLU()
+
+    def forward(self, features):
+        return self.relu2(self.conv2(self.relu1(self.conv1(features))))
 
 
 class SelfPlayCNN(nn.Module):
@@ -10,20 +21,20 @@ class SelfPlayCNN(nn.Module):
 
     def __init__(self):
         super().__init__()
-        base = CNN()
-        self.features = nn.Sequential(base.stem, base.relu, base.block1, base.block2)
-        self.policy = base.policy
+        channels = 16
+        self.features = nn.Sequential(
+            nn.Conv2d(3, channels, 3, padding=1),
+            nn.ReLU(),
+            ConvBlock(channels),
+            ConvBlock(channels),
+        )
+        self.policy = nn.Conv2d(channels, 1, 1)
         self.line = LinePolicy()
-
-    def load_policy_weights(self, weights):
-        # 第 1700、1750 轮的原始文件里仍带有冻结的 value.* 张量。
-        policy = {name: weight for name, weight in weights.items() if not name.startswith("value.")}
-        self.load_state_dict(policy)
 
     @classmethod
     def from_weights(cls, weights):
         model = cls()
-        model.load_policy_weights(weights)
+        model.load_state_dict(weights)
         return model
 
     def forward(self, boards):

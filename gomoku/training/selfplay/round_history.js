@@ -5,9 +5,8 @@ window.roundHistory = (() => {
   const margin = {left: 44, right: 15, top: 12, bottom: 23};
   let data, follow = true, lastKey = "";
 
-  function lossAxisMax(col, peak) {
-    const step = col === 2 ? 0.25 : 1;
-    return step * Math.max(4, Math.ceil(peak / step));
+  function lossAxisMax(peak) {
+    return Math.max(4, Math.ceil(peak));
   }
 
   function frame(id, low, high, maxRound, selected, format) {
@@ -31,7 +30,7 @@ window.roundHistory = (() => {
       ctx.fillText(format(v), 1, y(v) + 4);
     }
     ctx.textAlign = "center";
-    for (const r of new Set([0, Math.round(maxRound / 2), maxRound])) ctx.fillText(String(r + (data.config.round_offset || 0)), x(r), h - 4);
+    for (const r of new Set([0, Math.round(maxRound / 2), maxRound])) ctx.fillText(String(r), x(r), h - 4);
     function marker() {
       ctx.save(); ctx.strokeStyle = "#70786c"; ctx.setLineDash([3, 3]);
       ctx.beginPath(); ctx.moveTo(x(selected), top); ctx.lineTo(x(selected), bottom); ctx.stroke(); ctx.restore();
@@ -42,7 +41,7 @@ window.roundHistory = (() => {
   function line(id, points, col, maxRound, selected, color, integer = false) {
     const values = points.map(p => p[col]);
     const peak = Math.max(0, ...values);
-    const max = integer ? 2000 * Math.max(1, Math.ceil(peak / 2000)) : lossAxisMax(col, peak);
+    const max = integer ? 2000 * Math.max(1, Math.ceil(peak / 2000)) : lossAxisMax(peak);
     const chart = frame(id, 0, max, maxRound, selected,
       v => integer ? String(Math.round(v)) : String(Number(v.toFixed(3))));
     const {ctx, x, y} = chart;
@@ -89,7 +88,7 @@ window.roundHistory = (() => {
     const points = rows.map(row => [row.round, row.policy_loss]);
     field("history-note").textContent = "每个点为该轮 " + data.config.steps + " 次权重更新的平均策略损失。";
     field("history-steps").disabled = !r;
-    field("round-label").textContent = r ? "累计第 "+(r+(data.config.round_offset||0))+" 轮" : "等待训练";
+    field("round-label").textContent = r ? "第 "+r+" 轮" : "等待训练";
     const point = points.find(p => p[0] === r);
     field("number-policy").textContent = point ? point[1].toFixed(4) : "—";
     line("round-policy", points, 1, end, r, "#26795b");

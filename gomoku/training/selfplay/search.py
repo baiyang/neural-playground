@@ -1,16 +1,14 @@
-"""纯策略先验的批量 MCTS，借助自由五子棋的终局证明筛选着法。"""
+"""纯策略先验的批量 MCTS，用双方的一步成五点筛选着法。"""
 from dataclasses import dataclass
 from math import isqrt
 
 import numpy as np
 import torch
 
-from inference.policy import legal_logits
+from models.board import legal_logits, states_of
 from training.selfplay.proofs import (
-    UNKNOWN, eligible_moves, outcome, probe_immediate, probe_replies, probe_terminal_root,
-    visit_policy, won_on_move,
+    UNKNOWN, eligible_moves, outcome, probe_immediate, visit_policy, won_on_move,
 )
-from training.train_experience import states_of
 
 
 @torch.inference_mode()
@@ -30,14 +28,10 @@ class SearchResult:
     proofs: np.ndarray
 
 
-def run_search(model, boards, last, simulations, noise_rng=None, *, search_mode="terminal-proof"):
+def run_search(model, boards, last, simulations, noise_rng=None):
     """每盘棋独立搜索，合批评估叶节点。"""
     if simulations < 1:
         raise ValueError("模拟次数须大于零")
-    if search_mode not in {"terminal-proof", "terminal-only", "immediate"}:
-        raise ValueError(f"未知搜索方式 {search_mode!r}")
-    four_ply = search_mode == "terminal-proof"
-    immediate_check = search_mode == "immediate"
     batch, area = boards.shape
     size = isqrt(area)
     if size * size != area or size < 5:
@@ -64,10 +58,7 @@ def run_search(model, boards, last, simulations, noise_rng=None, *, search_mode=
     terminal = np.zeros(shape[:2], dtype=bool)
     leaf_value = np.zeros(shape[:2], dtype=np.float32)
     edges = np.full(shape, UNKNOWN, dtype=np.int8)
-    if immediate_check:
-        edges[:, 0] = probe_immediate(boards, size)
-    elif four_ply:
-        edges[:, 0] = probe_terminal_root(boards, size)
+    edges[:, 0] = probe_immediate(boards, size)
 
     for sim in range(1, simulations + 1):
         node = np.zeros(batch, dtype=np.int32)
@@ -108,7 +99,7 @@ def run_search(model, boards, last, simulations, noise_rng=None, *, search_mode=
             active = active[~fresh & ~terminal[active, child]]
 
         expand = rows[(node == sim) & ~terminal[rows, node]]
-        if len(expand) and immediate_check:
+        if len(expand):
             leaf_boards = positions[expand, sim]
             checked = probe_immediate(leaf_boards, size)
             edges[expand, sim] = checked
@@ -118,20 +109,7 @@ def run_search(model, boards, last, simulations, noise_rng=None, *, search_mode=
             leaf_value[expand[solved], sim] = status[solved]
             expand = expand[~solved]
         if len(expand):
-            prior = policy_prior(model, positions[expand, sim], incoming[expand, sim])
-            priors[expand, sim] = prior
-        if len(expand) and four_ply:
-            # 根节点已检查对手立即成五。更深的新节点试走先验最高的几个回应。
-            deep = parent[expand, sim] != 0
-            checking = expand[deep]
-            if len(checking):
-                boards_to_check = positions[checking, sim]
-                checked = probe_replies(boards_to_check, prior[deep], size)
-                edges[checking, sim] = checked
-                status = outcome(checked, boards_to_check == 0)
-                terminal[checking, sim] = status != UNKNOWN
-                # 未证分支按 0 回传，证明表仍保留 UNKNOWN。
-                leaf_value[checking, sim] = np.where(status != UNKNOWN, status, 0)
+            priors[expand, sim] = policy_prior(model, positions[expand, sim], incoming[expand, sim])
 
         value = leaf_value[rows, node].copy()
         active = rows
@@ -145,10 +123,6 @@ def run_search(model, boards, last, simulations, noise_rng=None, *, search_mode=
             if changed.any():
                 rr, pp = active[changed], p[changed]
                 edges[rr, pp, a[changed]] = -status[changed]
-                if four_ply:
-                    result = outcome(edges[rr, pp], positions[rr, pp] == 0)
-                    terminal[rr, pp] = result != UNKNOWN
-                    leaf_value[rr, pp] = np.where(result != UNKNOWN, result, leaf_value[rr, pp])
 
             value[active] *= -1  # 换一方视角，胜负翻转。
             visits[active, p, a] += 1

@@ -1,12 +1,10 @@
-"""棋盘坐标和输入通道。"""
-import torch
+"""棋盘线段、策略输入和合法落点。"""
+import numpy as np
 
-BOARD_SIZE = 8
-BOARD_CELLS = BOARD_SIZE ** 2
 DIRECTIONS = ((0, 1), (1, 0), (1, 1), (1, -1))
 
 
-def five_cell_windows(size=BOARD_SIZE):
+def five_cell_windows(size):
     for row in range(size):
         for col in range(size):
             for dr, dc in DIRECTIONS:
@@ -17,11 +15,16 @@ def five_cell_windows(size=BOARD_SIZE):
                     )
 
 
-def encode(ours, theirs, last_move=None, size=BOARD_SIZE):
-    """Three channel-first planes: our stones, theirs, and their last move."""
-    planes = torch.zeros(3, size * size, dtype=torch.float32)
-    planes[0, list(ours)] = 1
-    planes[1, list(theirs)] = 1
-    if last_move is not None:
-        planes[2, last_move] = 1
-    return planes.reshape(3, size, size)
+def states_of(boards, last, side, board_size):
+    """以行棋方为视角编码己方、对方和上一手。"""
+    states = np.zeros((len(boards), 3, board_size ** 2), dtype=np.uint8)
+    states[:, 0] = boards == side
+    states[:, 1] = boards == -side
+    valid = last >= 0
+    states[np.flatnonzero(valid), 2, last[valid]] = 1
+    return states.reshape(-1, 3, board_size, board_size)
+
+
+def legal_logits(logits, boards):
+    occupied = boards[:, :2].bool().any(1).flatten(1)
+    return logits.masked_fill(occupied, -float("inf"))
