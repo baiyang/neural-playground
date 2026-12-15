@@ -1,0 +1,448 @@
+{
+  "corpusSha256": "a29bffd2448b2bc13e8bf9bd1756465bd381f9a1e2ba237622f928e524e5427d",
+  "casesSha256": "218fc70fc05d27ac1d358eb6aa1f0e7e61ef25a407ab2b851dd5103eb55451b8",
+  "sourceGames": 48,
+  "positions": 480,
+  "redPositions": 240,
+  "blackPositions": 240,
+  "candidates": 15275,
+  "occupiedSquares": 177916,
+  "confusionLogitThreshold": 0,
+  "results": [
+    {
+      "model": {
+        "round": 1,
+        "architecture": "xiangqi-branches-90x10-v2",
+        "sha256": "377b6cd5e7ecc5397e7a15ec41119a0458d8ab43b2c0c8cc915b7c7ac95e9940"
+      },
+      "channels": {
+        "capturable": {
+          "positives": 30941,
+          "auroc": 0.7473834423684265,
+          "tp": 25811,
+          "fp": 72511,
+          "tn": 74464,
+          "fn": 5130
+        },
+        "canRecapture": {
+          "positives": 12304,
+          "auroc": 0.7039405803683839,
+          "tp": 10083,
+          "fp": 92998,
+          "tn": 72614,
+          "fn": 2221
+        },
+        "cannotRecapture": {
+          "positives": 18818,
+          "auroc": 0.7585785063369141,
+          "tp": 15930,
+          "fp": 73828,
+          "tn": 85270,
+          "fn": 2888
+        }
+      },
+      "byColor": {
+        "red": {
+          "capturable": {
+            "positives": 15607,
+            "auroc": 0.7573145481657473,
+            "tp": 13101,
+            "fp": 37471,
+            "tn": 40768,
+            "fn": 2506
+          },
+          "canRecapture": {
+            "positives": 6390,
+            "auroc": 0.7143252030835663,
+            "tp": 5421,
+            "fp": 49673,
+            "tn": 37783,
+            "fn": 969
+          },
+          "cannotRecapture": {
+            "positives": 9348,
+            "auroc": 0.7712609924415242,
+            "tp": 7972,
+            "fp": 37257,
+            "tn": 47241,
+            "fn": 1376
+          }
+        },
+        "black": {
+          "capturable": {
+            "positives": 15334,
+            "auroc": 0.7366349036219643,
+            "tp": 12710,
+            "fp": 35040,
+            "tn": 33696,
+            "fn": 2624
+          },
+          "canRecapture": {
+            "positives": 5914,
+            "auroc": 0.6930467126930812,
+            "tp": 4662,
+            "fp": 43325,
+            "tn": 34831,
+            "fn": 1252
+          },
+          "cannotRecapture": {
+            "positives": 9470,
+            "auroc": 0.7451999958950375,
+            "tp": 7958,
+            "fp": 36571,
+            "tn": 38029,
+            "fn": 1512
+          }
+        }
+      }
+    },
+    {
+      "model": {
+        "round": 10,
+        "architecture": "xiangqi-branches-90x10-v2",
+        "sha256": "054fe0f86029939e16197d1ddb9e2087e44b7ef9c6859ae5ed6bc7f8cf1ee6c5"
+      },
+      "channels": {
+        "capturable": {
+          "positives": 30941,
+          "auroc": 0.8702145884056921,
+          "tp": 23974,
+          "fp": 32956,
+          "tn": 114019,
+          "fn": 6967
+        },
+        "canRecapture": {
+          "positives": 12304,
+          "auroc": 0.8581756250006478,
+          "tp": 9380,
+          "fp": 37904,
+          "tn": 127708,
+          "fn": 2924
+        },
+        "cannotRecapture": {
+          "positives": 18818,
+          "auroc": 0.8442961586086638,
+          "tp": 14155,
+          "fp": 39017,
+          "tn": 120081,
+          "fn": 4663
+        }
+      },
+      "byColor": {
+        "red": {
+          "capturable": {
+            "positives": 15607,
+            "auroc": 0.883599359906547,
+            "tp": 12281,
+            "fp": 16015,
+            "tn": 62224,
+            "fn": 3326
+          },
+          "canRecapture": {
+            "positives": 6390,
+            "auroc": 0.8719352404421242,
+            "tp": 5016,
+            "fp": 19032,
+            "tn": 68424,
+            "fn": 1374
+          },
+          "cannotRecapture": {
+            "positives": 9348,
+            "auroc": 0.8590163046854086,
+            "tp": 7088,
+            "fp": 19374,
+            "tn": 65124,
+            "fn": 2260
+          }
+        },
+        "black": {
+          "capturable": {
+            "positives": 15334,
+            "auroc": 0.8550958118486589,
+            "tp": 11693,
+            "fp": 16941,
+            "tn": 51795,
+            "fn": 3641
+          },
+          "canRecapture": {
+            "positives": 5914,
+            "auroc": 0.8421163675354735,
+            "tp": 4364,
+            "fp": 18872,
+            "tn": 59284,
+            "fn": 1550
+          },
+          "cannotRecapture": {
+            "positives": 9470,
+            "auroc": 0.827857810469636,
+            "tp": 7067,
+            "fp": 19643,
+            "tn": 54957,
+            "fn": 2403
+          }
+        }
+      }
+    },
+    {
+      "model": {
+        "round": 24,
+        "architecture": "xiangqi-branches-90x10-v2",
+        "sha256": "9d70d09911ef9fe1e0d94faf13c40c7df954a2efbf08d4bcb93977ad3e4fc54d"
+      },
+      "channels": {
+        "capturable": {
+          "positives": 30941,
+          "auroc": 0.9056582451732468,
+          "tp": 26094,
+          "fp": 30224,
+          "tn": 116751,
+          "fn": 4847
+        },
+        "canRecapture": {
+          "positives": 12304,
+          "auroc": 0.8897320796062503,
+          "tp": 10196,
+          "fp": 35612,
+          "tn": 130000,
+          "fn": 2108
+        },
+        "cannotRecapture": {
+          "positives": 18818,
+          "auroc": 0.876678809797193,
+          "tp": 15543,
+          "fp": 37111,
+          "tn": 121987,
+          "fn": 3275
+        }
+      },
+      "byColor": {
+        "red": {
+          "capturable": {
+            "positives": 15607,
+            "auroc": 0.9187766330099894,
+            "tp": 13207,
+            "fp": 14361,
+            "tn": 63878,
+            "fn": 2400
+          },
+          "canRecapture": {
+            "positives": 6390,
+            "auroc": 0.9013157521786407,
+            "tp": 5380,
+            "fp": 17623,
+            "tn": 69833,
+            "fn": 1010
+          },
+          "cannotRecapture": {
+            "positives": 9348,
+            "auroc": 0.8936553036431638,
+            "tp": 7832,
+            "fp": 17559,
+            "tn": 66939,
+            "fn": 1516
+          }
+        },
+        "black": {
+          "capturable": {
+            "positives": 15334,
+            "auroc": 0.8904876050294388,
+            "tp": 12887,
+            "fp": 15863,
+            "tn": 52873,
+            "fn": 2447
+          },
+          "canRecapture": {
+            "positives": 5914,
+            "auroc": 0.8761371233582711,
+            "tp": 4816,
+            "fp": 17989,
+            "tn": 60167,
+            "fn": 1098
+          },
+          "cannotRecapture": {
+            "positives": 9470,
+            "auroc": 0.8568296617510921,
+            "tp": 7711,
+            "fp": 19552,
+            "tn": 55048,
+            "fn": 1759
+          }
+        }
+      }
+    },
+    {
+      "model": {
+        "round": 50,
+        "architecture": "xiangqi-branches-90x10-v2",
+        "sha256": "85d795d384650c9dd7073aa7b6679794e847eae7ce143049f985d8973990fd2d"
+      },
+      "channels": {
+        "capturable": {
+          "positives": 30941,
+          "auroc": 0.9366108457910988,
+          "tp": 28012,
+          "fp": 29370,
+          "tn": 117605,
+          "fn": 2929
+        },
+        "canRecapture": {
+          "positives": 12304,
+          "auroc": 0.9160229134612724,
+          "tp": 10716,
+          "fp": 32819,
+          "tn": 132793,
+          "fn": 1588
+        },
+        "cannotRecapture": {
+          "positives": 18818,
+          "auroc": 0.9093265426070313,
+          "tp": 16969,
+          "fp": 37583,
+          "tn": 121515,
+          "fn": 1849
+        }
+      },
+      "byColor": {
+        "red": {
+          "capturable": {
+            "positives": 15607,
+            "auroc": 0.9464666727606905,
+            "tp": 14152,
+            "fp": 13963,
+            "tn": 64276,
+            "fn": 1455
+          },
+          "canRecapture": {
+            "positives": 6390,
+            "auroc": 0.9286863339139607,
+            "tp": 5627,
+            "fp": 15781,
+            "tn": 71675,
+            "fn": 763
+          },
+          "cannotRecapture": {
+            "positives": 9348,
+            "auroc": 0.918595883647726,
+            "tp": 8421,
+            "fp": 17698,
+            "tn": 66800,
+            "fn": 927
+          }
+        },
+        "black": {
+          "capturable": {
+            "positives": 15334,
+            "auroc": 0.9251761519765718,
+            "tp": 13860,
+            "fp": 15407,
+            "tn": 53329,
+            "fn": 1474
+          },
+          "canRecapture": {
+            "positives": 5914,
+            "auroc": 0.9009880733231039,
+            "tp": 5089,
+            "fp": 17038,
+            "tn": 61118,
+            "fn": 825
+          },
+          "cannotRecapture": {
+            "positives": 9470,
+            "auroc": 0.8988921690055516,
+            "tp": 8548,
+            "fp": 19885,
+            "tn": 54715,
+            "fn": 922
+          }
+        }
+      }
+    },
+    {
+      "model": {
+        "round": 60,
+        "architecture": "xiangqi-branches-90x10-v2",
+        "sha256": "99382e32c78161b4f58c17315abc6512ceceacf5f59866bf56d1ef2a02b39f6e"
+      },
+      "channels": {
+        "capturable": {
+          "positives": 30941,
+          "auroc": 0.9404820264373032,
+          "tp": 27454,
+          "fp": 25133,
+          "tn": 121842,
+          "fn": 3487
+        },
+        "canRecapture": {
+          "positives": 12304,
+          "auroc": 0.9181772931248079,
+          "tp": 10768,
+          "fp": 32628,
+          "tn": 132984,
+          "fn": 1536
+        },
+        "cannotRecapture": {
+          "positives": 18818,
+          "auroc": 0.9156158367493845,
+          "tp": 16365,
+          "fp": 31803,
+          "tn": 127295,
+          "fn": 2453
+        }
+      },
+      "byColor": {
+        "red": {
+          "capturable": {
+            "positives": 15607,
+            "auroc": 0.9500010639386265,
+            "tp": 13991,
+            "fp": 11731,
+            "tn": 66508,
+            "fn": 1616
+          },
+          "canRecapture": {
+            "positives": 6390,
+            "auroc": 0.9298734499784412,
+            "tp": 5704,
+            "fp": 15769,
+            "tn": 71687,
+            "fn": 686
+          },
+          "cannotRecapture": {
+            "positives": 9348,
+            "auroc": 0.9218391019992896,
+            "tp": 8138,
+            "fp": 15102,
+            "tn": 69396,
+            "fn": 1210
+          }
+        },
+        "black": {
+          "capturable": {
+            "positives": 15334,
+            "auroc": 0.9293686008596541,
+            "tp": 13463,
+            "fp": 13402,
+            "tn": 55334,
+            "fn": 1871
+          },
+          "canRecapture": {
+            "positives": 5914,
+            "auroc": 0.9042616275387797,
+            "tp": 5064,
+            "fp": 16859,
+            "tn": 61297,
+            "fn": 850
+          },
+          "cannotRecapture": {
+            "positives": 9470,
+            "auroc": 0.9085321779515387,
+            "tp": 8227,
+            "fp": 16701,
+            "tn": 57899,
+            "fn": 1243
+          }
+        }
+      }
+    }
+  ]
+}

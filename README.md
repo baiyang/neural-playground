@@ -27,7 +27,7 @@
 
 ## 中国象棋自博弈
 
-[象棋项目](xiangqi-ai/README.md)提供独立训练脚本、24 轮训练结果和内置权重的[离线对弈网页](xiangqi-ai/web/xiangqi-offline.html)。
+[分支象棋完整版](xiangqi-branches-full/README.md)使用 90 格 Transformer 从零自博弈，支持 1～10 着推演。可查看[实时进度和 loss](xiangqi-branches-full/progress.html)或打开[最新权重的离线棋盘](xiangqi-branches-full/latest/board.html)。
 
 ## Chrome 小恐龙视觉强化学习
 

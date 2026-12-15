@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>象棋完整版 · 训练进度与 Loss</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#192f2a;font:15px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:980px;margin:auto;padding:22px}header{border-top:4px solid #215c49;padding-top:14px}h1,h2{margin:0;font-family:"Songti SC",serif;line-height:1.3}h1{font-size:clamp(24px,5vw,36px)}h2{font-size:19px}.h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px}#phase{background:#dfeee6;color:#14593c;font-weight:600;padding:3px 10px;border-radius:3px}p{margin:7px 0;color:#51665f}section{border:1px solid #d5ddd1;background:#fffef9;padding:15px;margin:14px 0}a{color:#105c3a;font-weight:600;text-underline-offset:4px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}small{font-size:13px;color:#657970}strong{display:block;font-size:clamp(19px,3vw,25px);font-weight:550}progress{width:100%;accent-color:#246c50;height:14px}canvas{display:block;width:100%;height:186px}#big{font-size:30px;line-height:1.4;color:#a04432}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}td,th{text-align:right;border-bottom:1px solid #e6e9df;padding:6px}th:first-child,td:first-child{text-align:left;padding-left:0}.muted{color:#657970}.alert{color:#a04432}.compact{font-size:13px}.bar{display:flex;justify-content:space-between;margin:6px 0}
+@media(max-width:630px){main{padding:13px}.stats{grid-template-columns:1fr 1fr}section{padding:12px}body{font-size:14px}}
+.formula{margin:10px 0 13px;padding:11px 13px;background:#edf4ed;border-left:3px solid #246c50;font-size:14px;line-height:1.9}
+.formula b{color:#14593c}#formula>span{white-space:nowrap;display:inline-block;margin-right:.3em}.formula small{display:block;line-height:1.55;margin-top:4px}
+#values tr:first-child{background:#f4f5ed;font-weight:650}#values td:nth-child(4){color:#165f44;font-weight:600}
+@media(max-width:490px){.formula{padding:8px 10px;font-size:13px}#breakdown{font-size:12px}#breakdown :is(th,td){padding:5px 3px}}
+</style>
+<main>
+<header><div class="h"><h1>分支象棋 · 完整版</h1><span id="phase"></span></div>
+<p>90 格 · 10 着 · 6 层 Transformer · <span id="params"></span> 参数</p>
+<div class="h"><span id="stage"></span><a id="board" hidden>打开最新离线对弈 ↗</a></div></header>
+<section><div class="h"><h2>训练进度</h2><span id="round"></span></div><p id="status"></p><progress id="bar"></progress><div class="bar"><small id="time"></small><small id="ratio"></small></div><div class="stats" id="stats"></div></section>
+<section><div class="h"><h2>Loss 曲线</h2><strong id="big"></strong></div><p id="note" class="compact"></p><canvas id="chart"></canvas>
+<div class="formula" aria-label="总 loss 计算公式"><b>总 loss = </b><span id="formula"></span><small id="calculation"></small></div>
+<div class="scroll"><table id="breakdown"><thead><tr><th>损失项</th><th>最新</th><th>权重</th><th>加权贡献</th><th>近 10 轮均值</th></tr></thead><tbody id="values"></tbody></table></div>
+<p id="capture-note" class="compact"></p></section>
+<section><h2>多步推演采样</h2><p id="budget"></p><p id="multi"></p><div id="depths" class="compact muted"></div></section>
+<section><h2>每轮记录</h2><div class="scroll"><table><thead><tr><th>轮次</th><th>总 loss</th><th>策略</th><th>估值</th><th>排序</th><th>对手应手</th><th>红胜 / 黑胜 / 和</th><th>吃子风险</th></tr></thead><tbody id="rounds"></tbody></table></div></section>
+<small id="last"></small></main>
+<script>
+const d=/*DATA*/;
+const $=k=>document.getElementById(k),h=d.history,l=h.at(-1),live=d.phase==='参数更新'?d.live:null,v=live||l;
+const weights=d.lossWeights, keys=['loss',...Object.keys(weights)];
+const labels={loss:'总 loss',policy:'策略',value:'估值',branchGap:'候选分差',ranking:'候选排序',worstReply:'最不利应手',terminal:'终局',mate:'一步制胜',danger:'危险着法',wdl:'胜和负',capture:'吃子风险'};
+const names=keys.map(k=>labels[k]);
+const tidy=x=>Number.isFinite(x)?x.toFixed(4):'—',num=x=>x.toLocaleString('zh-CN');
+const add=(id,tag,text)=>{const el=document.createElement(tag);el.textContent=text;$(id).append(el);return el};
+const row=(id,arr)=>{const r=$(id).insertRow();arr.forEach(x=>r.insertCell().textContent=x)};
+$('phase').textContent=d.phase;
+$('params').textContent=num(d.params||1264137);
+$('stage').textContent='随机初始化 · 纯自博弈 · 实战仅用模型';
+if(l&&d.board){$('board').href=d.board;$('board').hidden=false}
+const busy=['自博弈','参数更新'].includes(d.phase),sum=k=>h.reduce((s,r)=>s+r[k],0);
+const byRound=Number.isInteger(d.targetRounds),start=d.startRound||0;
+const done=h.length;
+$('round').textContent=byRound?'累计完成 '+h.length+'/'+d.targetRounds+' 轮':'已完成 '+h.length+' 轮';
+$('status').textContent=d.error||d.note||('第 '+d.round+' 轮 · 自博弈 '+d.completed+'/'+d.gamesPerRound+' 局 · 评估 '+num(d.batches)+' 批 · 更新 '+d.step+'/'+d.updates);
+if(d.error)$('status').className='alert';
+const t=d.elapsed||0,limit=byRound?d.targetRounds:d.targetSeconds||0,amount=byRound?done:t;
+$('bar').max=limit||1;$('bar').value=limit?amount:Number(d.phase==='已完成');
+$('time').textContent=byRound?'累计用时 '+(t/60).toFixed(1)+' 分钟':limit?(t/60).toFixed(1)+' / '+(limit/60).toFixed(1)+' 分钟':'尚未开始计时';
+$('ratio').textContent=byRound?'累计进度 '+(100*done/limit).toFixed(1)+'%'+(d.nextTarget?' · 第 10 轮后自动接续':start?' · 本次续训已完成 '+(done-start)+' 轮':''):limit?Math.min(100,100*t/limit).toFixed(1)+'%':'';
+for(const [n,s] of [['累计对局',sum('games')+(busy?d.completed:0)],['累计更新',sum('updates')+(busy?d.step:0)],['分支配对',sum('pairs')+(busy?d.pairs:0)],['本轮搜索批次',d.batches||0]]){
+const cell=add('stats','div','');let k=document.createElement('small');k.textContent=n;cell.append(k);let b=document.createElement('strong');b.textContent=num(s);cell.append(b)}
+$('big').textContent=tidy(v?.loss);
+$('note').textContent=live?'本轮前 '+d.step+' 次参数更新的平均值':l?'最近完成的第 '+l.round+' 轮，曲线按完整轮次绘制':'首次参数更新后显示实际损失。';
+const tail=h.slice(-10);
+const terms=Object.keys(weights);
+terms.forEach((k,i)=>add('formula','span',(i?'+ ':'')+(weights[k]===1?'':weights[k]+' × ')+labels[k]));
+const hasValues=terms.every(k=>Number.isFinite(v?.[k]));
+const total=hasValues?terms.reduce((s,k)=>s+weights[k]*v[k],0):NaN;
+$('calculation').textContent=hasValues?'各项加权贡献相加 ≈ '+tidy(total)+'。计算使用未四舍五入的原始值。':'策略和估值的权重均为 1。首次参数更新后显示各项加权贡献。';
+keys.forEach((k,i)=>{
+  const samples=tail.map(r=>r[k]).filter(Number.isFinite);
+  const mean=samples.length?tidy(samples.reduce((s,x)=>s+x,0)/samples.length):'—';
+  row('values',[names[i],tidy(v?.[k]),i?weights[k]:'—',tidy(i?weights[k]*v?.[k]:total),mean]);
+});
+$('capture-note').textContent='加权贡献 = 最新值 × 权重。近 10 轮均值按已完成的 '+tail.length+' 轮计算。';
+$('budget').textContent='自博弈根局面 '+d.simulations+' 次模拟 · 分支 '+d.branchSimulations+' 次 · 遇到战术威胁增加预算';
+$('multi').textContent=l?'最近一轮含 '+l.multiGroups+' 组多应手、'+l.criticalPairs+' 对战术样本、'+l.mistakes+' 次策略失误。':'等待首轮棋谱和候选分支生成。';
+if(l?.depthCounts)$('depths').textContent=l.depthCounts.map((v,i)=> (i+1)+' 着 '+v).join('  ·  ');
+for(const r of [...h].reverse())row('rounds',[r.round,...['loss','policy','value','ranking','worstReply'].map(k=>tidy(r[k])),[r.red,r.black,r.draw].join(' / '),tidy(r.capture)]);
+$('last').textContent=(d.updated?'更新于 '+d.updated+' · ':'')+(['已完成','已中断'].includes(d.phase)?'训练已停止':'每 4 秒自动刷新');
+function draw(){const c=$('chart'),w=c.clientWidth,H=186,s=window.devicePixelRatio||1;c.width=w*s;c.height=H*s;const ctx=c.getContext('2d');ctx.scale(s,s);ctx.font='12px system-ui';if(!h.length){ctx.fillStyle='#637369';ctx.textAlign='center';ctx.fillText('首轮完成后绘制曲线',w/2,92);return}
+const max=Math.max(.1,...h.map(r=>r.loss))*1.06,X=i=>33+(w-51)*i/Math.max(1,h.length-1),Y=x=>158-125*x/max;
+for(let i=0;i<=4;i++){let y=Y(max*i/4);ctx.strokeStyle='#dfe6de';ctx.beginPath();ctx.moveTo(30,y);ctx.lineTo(w-5,y);ctx.stroke();ctx.fillStyle='#536958';ctx.fillText((max*i/4).toFixed(1),0,y+3)}
+['loss','policy','value','ranking'].forEach((k,n)=>{ctx.strokeStyle=ctx.fillStyle=['#a04432','#1b7653','#2c699b','#9a6995'][n];ctx.fillText(names[keys.indexOf(k)],30+n*(w-25)/4,15);ctx.lineWidth=1.8;ctx.beginPath();h.forEach((r,i)=>i?ctx.lineTo(X(i),Y(r[k])):ctx.moveTo(X(i),Y(r[k])));ctx.stroke();ctx.beginPath();ctx.arc(X(h.length-1),Y(l[k]),2,0,7);ctx.fill()});
+ctx.fillStyle='#617466';ctx.fillText('第 1 轮',25,180);ctx.textAlign='right';ctx.fillText('第 '+l.round+' 轮',w-3,180)}
+draw();onresize=draw;if(!['已完成','已中断'].includes(d.phase))setTimeout(()=>location.reload(),4000);
+</script></html>

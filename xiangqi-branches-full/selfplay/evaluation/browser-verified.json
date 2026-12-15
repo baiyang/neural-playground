@@ -1,0 +1,121 @@
+{
+  "round": 60,
+  "architecture": "xiangqi-branches-90x10-v2",
+  "sha256": "99382e32c78161b4f58c17315abc6512ceceacf5f59866bf56d1ef2a02b39f6e",
+  "candidateCount": 4,
+  "testedPositions": 48,
+  "positionsWithDifferentRepliesAndContinuations": 44,
+  "positionsWithDifferentReplies": 44,
+  "positionsWhereValueChangedTopCandidate": 38,
+  "example": {
+    "type": "example",
+    "opening": [],
+    "side": 1,
+    "selected": 3,
+    "move": "b2b6",
+    "branches": [
+      {
+        "path": [
+          "b2b9",
+          "h7e7",
+          "b9d9"
+        ],
+        "names": [
+          "炮八进七",
+          "炮8平5",
+          "炮八平六"
+        ],
+        "score": 0.0025470927357673645,
+        "selected": false
+      },
+      {
+        "path": [
+          "h2h9",
+          "b7e7",
+          "h9f9"
+        ],
+        "names": [
+          "炮二进七",
+          "炮2平5",
+          "炮二平四"
+        ],
+        "score": 0.009678121656179428,
+        "selected": false
+      },
+      {
+        "path": [
+          "h2h6",
+          "b7b5",
+          "b2b9"
+        ],
+        "names": [
+          "炮二进四",
+          "炮2进2",
+          "炮八进七"
+        ],
+        "score": 0.08844779431819916,
+        "selected": false
+      },
+      {
+        "path": [
+          "b2b6",
+          "h7h5",
+          "h2h9"
+        ],
+        "names": [
+          "炮八进四",
+          "炮8进2",
+          "炮二进七"
+        ],
+        "score": 0.09187474101781845,
+        "selected": true
+      }
+    ]
+  },
+  "browserMatchesPyTorch": true,
+  "maxScoreError": 1.2218952178955078e-06,
+  "openingControlChecks": [
+    {
+      "depth": 3,
+      "opponentReplies": 1,
+      "lines": 4,
+      "maxLength": 3,
+      "played": "h7h0"
+    },
+    {
+      "depth": 3,
+      "opponentReplies": 2,
+      "lines": 8,
+      "maxLength": 3,
+      "played": "b7b3"
+    },
+    {
+      "depth": 6,
+      "opponentReplies": 2,
+      "lines": 32,
+      "maxLength": 6,
+      "played": "h7h0"
+    },
+    {
+      "depth": 6,
+      "opponentReplies": 1,
+      "lines": 4,
+      "maxLength": 6,
+      "played": "h7h3"
+    },
+    {
+      "depth": 10,
+      "opponentReplies": 1,
+      "lines": 4,
+      "maxLength": 10,
+      "played": "h7h3"
+    },
+    {
+      "depth": 3,
+      "opponentReplies": 3,
+      "lines": 12,
+      "maxLength": 3,
+      "played": "h7h0"
+    }
+  ]
+}
