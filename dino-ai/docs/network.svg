@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="630" viewBox="0 0 800 630" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">小恐龙的视觉网络与两个输出头</title>
+  <desc id="desc">四帧图像经过三层卷积，从 4×64×256 缩为 64×4×28，展平成 7168 个数，再压缩为 256 个特征。策略头给三个动作打分，价值头预测一个回报。</desc>
+  <style>
+    text { font: 17px "Noto Sans CJK SC","Microsoft YaHei",sans-serif; fill: #20344b }
+    .title { font-size: 19px; font-weight: 700 }
+    .size { font-size: 18px; font-weight: 700; fill: #1856a1; text-anchor: end }
+    .arrow { fill: none; stroke: #54718b; stroke-width: 2; marker-end: url(#tip) }
+    .layer { fill: #eff6ff }
+    .maps { fill: #badbf6; stroke: #407fb6; stroke-width: 1.2 }
+  </style>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#54718b"/></marker>
+  </defs>
+  <rect width="800" height="630" fill="#fff" rx="12"/>
+  <rect x="18" y="14" width="764" height="76" rx="9" fill="#f0f5fa"/>
+  <g class="maps" transform="translate(43 49)">
+    <rect x="24" y="-21" width="104" height="26"/>
+    <rect x="16" y="-14" width="104" height="26"/>
+    <rect x="8" y="-7" width="104" height="26"/>
+    <rect width="104" height="26" fill="#fff"/>
+    <path d="M5 19H99M14 19V12H20V19M75 19V8H78V19" fill="#407fb6"/>
+  </g>
+  <text x="202" y="59" class="title">最近 4 帧　按时间堆叠，像素值除以 255</text>
+  <text class="size" x="756" y="59">4 × 64 × 256</text>
+  <path class="arrow" d="M400 90V111"/>
+
+  <rect class="layer" x="18" y="113" width="764" height="64" rx="9"/>
+  <g class="maps" transform="translate(58 140)">
+    <rect x="12" y="-12" width="86" height="21"/><rect x="6" y="-6" width="86" height="21"/><rect width="86" height="21" fill="#fff"/>
+  </g>
+  <text x="202" y="151" class="title">卷积 1</text><text x="298" y="151">8×8　步长 4　+ ReLU</text>
+  <text class="size" x="756" y="151">32 × 15 × 63</text>
+  <path class="arrow" d="M400 177V198"/>
+
+  <rect class="layer" x="18" y="200" width="764" height="64" rx="9"/>
+  <g class="maps" transform="translate(66 234)">
+    <rect x="16" y="-16" width="66" height="13"/><rect x="12" y="-12" width="66" height="13"/>
+    <rect x="8" y="-8" width="66" height="13"/><rect x="4" y="-4" width="66" height="13"/><rect width="66" height="13" fill="#fff"/>
+  </g>
+  <text x="202" y="238" class="title">卷积 2</text><text x="298" y="238">4×4　步长 2　+ ReLU</text>
+  <text class="size" x="756" y="238">64 × 6 × 30</text>
+  <path class="arrow" d="M400 264V285"/>
+
+  <rect class="layer" x="18" y="287" width="764" height="64" rx="9"/>
+  <g class="maps" transform="translate(69 323)">
+    <rect x="16" y="-16" width="60" height="9"/><rect x="12" y="-12" width="60" height="9"/>
+    <rect x="8" y="-8" width="60" height="9"/><rect x="4" y="-4" width="60" height="9"/><rect width="60" height="9" fill="#fff"/>
+  </g>
+  <text x="202" y="325" class="title">卷积 3</text><text x="298" y="325">3×3　步长 1　+ ReLU</text>
+  <text class="size" x="756" y="325">64 × 4 × 28</text>
+  <path class="arrow" d="M400 351V372"/>
+
+  <rect x="18" y="374" width="764" height="82" rx="9" fill="#183452"/>
+  <text x="400" y="408" class="title" text-anchor="middle" style="fill:#fff">展平 → 7,168 个数 → 全连接 + ReLU → 256 个共享特征</text>
+  <text x="400" y="438" text-anchor="middle" style="fill:#d9edff">两条路径读取同一组特征</text>
+  <path class="arrow" d="M400 456V474H203V491"/>
+  <path class="arrow" d="M400 474H597V491"/>
+
+  <g text-anchor="middle">
+    <rect x="18" y="493" width="370" height="121" rx="9" fill="#eaf8f4"/>
+    <text x="203" y="525" class="title" style="fill:#007264">策略头 · 现在按哪个键？</text>
+    <text x="203" y="560">全连接　256 → 3　再做 Softmax</text>
+    <text x="203" y="593">松开、跳跃、下蹲的概率</text>
+    <rect x="412" y="493" width="370" height="121" rx="9" fill="#f3effc"/>
+    <text x="597" y="525" class="title" style="fill:#663da0">价值头 · 以后能跑多远？</text>
+    <text x="597" y="560">全连接　256 → 1</text>
+    <text x="597" y="593">预计还能获得的折扣累计奖励</text>
+  </g>
+</svg>

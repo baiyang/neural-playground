@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="662" viewBox="0 0 800 662" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">象棋网络的七个输出头</title>
+  <desc id="desc">四个头为每个合法走法计算策略分，三个头给整条棋路计算一个估值。M 是当前局面的合法走法数。</desc>
+  <style>
+    text { font: 17px "Noto Sans CJK SC","Microsoft YaHei",sans-serif; fill: #20344b }
+    .title { font-size: 19px; font-weight: 700 }
+    .action { font-weight: 700; fill: #007264 }
+    .value { font-weight: 700; fill: #663da0 }
+    .arrow { fill: none; stroke: #54718b; stroke-width: 2; marker-end: url(#tip) }
+    .rule { stroke: #cad9df }
+  </style>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#54718b"/></marker>
+  </defs>
+  <rect width="800" height="662" fill="#fff" rx="12"/>
+  <rect x="18" y="14" width="764" height="53" rx="9" fill="#183452"/>
+  <text x="400" y="48" class="title" text-anchor="middle" style="fill:#fff">共享编码器的输出　101 × 128</text>
+  <path class="arrow" d="M400 67V84H237V100"/>
+  <path class="arrow" d="M400 84H627V100"/>
+
+  <rect x="18" y="102" width="438" height="445" rx="9" fill="#eaf8f4"/>
+  <text x="38" y="136" class="title action">棋盘特征　90 × 128</text>
+  <text x="38" y="171">每个合法走法取起格和落格，各 128 → 32</text>
+  <text x="38" y="199">各拼入相对敌将的行列偏移，4 + 4 维</text>
+  <text x="38" y="227">拼接两格　40 + 40 → 全连接 + SiLU → 96</text>
+  <path class="rule" d="M38 245H436M38 351H436"/>
+  <text x="38" y="277" class="action">① 策略　② 一步胜　③ 危险</text>
+  <text x="38" y="306">三个头各自打分　96 → 1</text>
+  <text x="38" y="334">合并三个分数　3 → 1</text>
+  <text x="38" y="383" class="action">④ 吃子风险</text>
+  <text x="38" y="413">格子　128 → 16　　走法　96 → 3 × 16</text>
+  <text x="38" y="442">点积得到 90 × 3，落格另加 96 → 3 的修正</text>
+  <text x="38" y="471">取己方各项最高分和刚走的棋子各 3 个分</text>
+  <text x="38" y="500">拼接后做 Sigmoid，再由 6 → 1 得到调整量</text>
+  <text x="38" y="529" class="action">每个候选都计算一次，合计 M × 90 × 3 项风险</text>
+
+  <rect x="472" y="102" width="310" height="445" rx="9" fill="#f3effc"/>
+  <text x="492" y="136" class="title value">汇总特征　1 × 128</text>
+  <text x="492" y="171">第 ⑤ 个头直接读汇总特征</text>
+  <text x="492" y="199">第 ⑥、⑦ 个头再拼入局面状态</text>
+  <text x="492" y="227">128 + 7 = 135 维</text>
+  <path class="rule" d="M492 245H762M492 351H762M492 457H762"/>
+  <text x="492" y="277" class="value">⑤ 最终胜和负</text>
+  <text x="492" y="306">128 → 3 → Softmax</text>
+  <text x="492" y="334">胜、和、负</text>
+  <text x="492" y="383" class="value">⑥ 当前是否终局</text>
+  <text x="492" y="412">135 → 64 → 4 → Softmax</text>
+  <text x="492" y="440">未结束、已胜、已和、已负</text>
+  <text x="492" y="489" class="value">⑦ 候选排序</text>
+  <text x="492" y="518">135 → 64 → 1 → tanh</text>
+
+  <path class="arrow" d="M237 547V571"/><path class="arrow" d="M627 547V571"/>
+  <g text-anchor="middle">
+    <rect x="18" y="573" width="438" height="74" rx="9" fill="#006b60"/>
+    <text x="237" y="604" class="title" style="fill:#fff">M 个合法走法 → M 个策略分</text>
+    <text x="237" y="631" style="fill:#fff">前三项的合并分 + 吃子风险调整量</text>
+    <rect x="472" y="573" width="310" height="74" rx="9" fill="#603c95"/>
+    <text x="627" y="604" class="title" style="fill:#fff">一条棋路 → 1 个估值</text>
+    <text x="627" y="631" style="fill:#fff">综合后三项，范围为 −1 到 1</text>
+  </g>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="614" viewBox="0 0 800 614" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">五子棋策略网络的两条路径</title>
+  <desc id="desc">三张 16×16 棋盘经过五层卷积和一层逐格打分。前两张棋盘还经过共享的五格线段网络。两路各输出 256 个分数，逐格相加后屏蔽占用点。</desc>
+  <style>
+    text { font: 17px "Noto Sans CJK SC","Microsoft YaHei",sans-serif; fill: #20344b }
+    .title { font-size: 19px; font-weight: 700 }
+    .size { font-weight: 700; text-anchor: end; fill: #1856a1 }
+    .local { fill: #007264 }
+    .rule { stroke: #cedbe6; fill: none }
+    .arrow { fill: none; stroke: #54718b; stroke-width: 2; marker-end: url(#tip) }
+  </style>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#54718b"/></marker>
+    <pattern id="grid" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 3V0H3" stroke="#97b6cf" stroke-width=".8" fill="none"/></pattern>
+  </defs>
+  <rect width="800" height="614" fill="#fff" rx="12"/>
+  <rect x="18" y="14" width="764" height="82" rx="9" fill="#f0f5fa"/>
+  <g transform="translate(44 39)" stroke="#5a83a8">
+    <rect x="20" y="-16" width="48" height="48" fill="#adcde6"/>
+    <rect x="10" y="-8" width="48" height="48" fill="#d8e9f6"/>
+    <rect width="48" height="48" fill="#fff"/><rect width="48" height="48" fill="url(#grid)"/>
+  </g>
+  <text x="136" y="62" class="title">当前局面　己方棋子、对方棋子、上一手</text>
+  <text x="756" y="62" class="size">3 × 16 × 16</text>
+  <path d="M400 96V113H203V130" class="arrow"/>
+  <path d="M400 113H597V130" class="arrow"/>
+
+  <rect x="18" y="132" width="370" height="332" rx="9" fill="#eff6ff"/>
+  <text x="38" y="165" class="title" style="fill:#1856a1">卷积路径 · 读三张棋盘</text>
+  <path class="rule" d="M38 181H368M38 301H368M38 381H368"/>
+  <text x="38" y="207">卷积 1　3×3 + ReLU</text><text class="size" x="368" y="207">16 × 16 × 16</text>
+  <text x="38" y="247">卷积 2　3×3 + ReLU</text><text class="size" x="368" y="247">16 × 16 × 16</text>
+  <text x="38" y="287">卷积 3　3×3 + ReLU</text><text class="size" x="368" y="287">16 × 16 × 16</text>
+  <text x="38" y="327">卷积 4　3×3 + ReLU</text><text class="size" x="368" y="327">16 × 16 × 16</text>
+  <text x="38" y="367">卷积 5　3×3 + ReLU</text><text class="size" x="368" y="367">16 × 16 × 16</text>
+  <text x="38" y="407">逐格打分　1×1 卷积</text><text class="size" x="368" y="407">1 × 16 × 16</text>
+  <text x="38" y="447">展平并限制分值范围</text><text class="size" x="368" y="447">256</text>
+
+  <rect x="412" y="132" width="370" height="332" rx="9" fill="#eaf8f4"/>
+  <text x="432" y="165" class="title local">线段路径 · 只读双方棋子</text>
+  <path class="rule" d="M432 181H762M432 301H762M432 381H762"/>
+  <text x="432" y="207">列出五格的所有棋形</text><text class="size local" x="762" y="207">243 × 10</text>
+  <text x="432" y="247">全连接 1 + ReLU</text><text class="size local" x="762" y="247">243 × 32</text>
+  <text x="432" y="287">全连接 2　输出五个分数</text><text class="size local" x="762" y="287">243 × 5</text>
+  <text x="432" y="327">正反方向对齐后取平均</text><text class="size local" x="762" y="327">243 × 5</text>
+  <text x="432" y="367">按盘面中每条线段查分</text><text class="size local" x="762" y="367">672 × 5</text>
+  <text x="432" y="407">按格收集，补齐到 20 项</text><text class="size local" x="762" y="407">256 × 20</text>
+  <text x="432" y="447">每格保留最高分</text><text class="size local" x="762" y="447">256</text>
+
+  <path d="M203 464V482H597V464" class="arrow" style="marker-end:none"/>
+  <path d="M400 482V499" class="arrow"/>
+  <rect x="18" y="501" width="764" height="97" rx="9" fill="#183452"/>
+  <text x="400" y="538" text-anchor="middle" class="title" style="fill:#fff">逐格相加　卷积得分 + 线段得分 → 256 个落点分</text>
+  <text x="400" y="573" text-anchor="middle" style="fill:#d9edff">屏蔽已占位置 → Softmax → 256 个概率，已占位置为 0</text>
+</svg>
