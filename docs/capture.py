@@ -173,7 +173,7 @@ def xiangqi():
 
 
 if __name__ == "__main__":
-    games = {"gomoku": gomoku, "dino-ai": dino, "xiangqi-branches-full": xiangqi}
+    games = {"gomoku": gomoku, "dino-ai": dino, "xiangqi-ai": xiangqi}
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("game", choices=games)
     game = parser.parse_args().game

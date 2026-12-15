@@ -39,7 +39,7 @@
   <nav aria-label="游戏切换">
     <strong>决策回放</strong>
     <a href="../../gomoku/docs/replay.html">五子棋</a>
-    <a href="../../xiangqi-branches-full/docs/replay.html" aria-current="page">中国象棋</a>
+    <a href="../../xiangqi-ai/docs/replay.html" aria-current="page">中国象棋</a>
     <a href="../../dino-ai/docs/replay.html">小恐龙</a>
     <a href="network.svg" target="_blank" rel="noopener">结构总图 ↗</a>
   </nav>
@@ -92,7 +92,7 @@
     <p>策略分用于排序，越高越值得当前一方试走。每条棋路的估值始终以黑方为准，越高对黑方越有利。到达三着时棋盘程序只索取估值。</p>
     <p>估值头预测最终胜和负、当前是否已终局、以及相对优劣。显示时做了四舍五入，实际计算使用原始值。</p>
   </details>
-  <footer>离线样例 · 采样自 latest/weights.pt · 训练、复测和十项损失见 xiangqi-branches-full/README.md</footer>
+  <footer>离线样例 · 采样自 latest/weights.pt · 训练、复测和十项损失见 xiangqi-ai/README.md</footer>
 </main>
 <script src="trace.js"></script>
 <script src="../../docs/replay.js"></script>

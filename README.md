@@ -9,7 +9,7 @@
 | 游戏指南 | 交互回放 | 其他入口 |
 | --- | --- | --- |
 | [五子棋](gomoku/README.md) | [换棋局、换落点，看两路分数怎样相加](gomoku/docs/replay.html) | [离线对弈](gomoku/web/gomoku-duel.html) · [自博弈训练](gomoku/training/selfplay/README.md) |
-| [中国象棋](xiangqi-branches-full/README.md) | [沿四条棋路推演，比较两招的最低分](xiangqi-branches-full/docs/replay.html) | [离线对弈](xiangqi-branches-full/latest/board.html) · [训练进度](xiangqi-branches-full/progress.html) |
+| [中国象棋](xiangqi-ai/README.md) | [沿四条棋路推演，比较两招的最低分](xiangqi-ai/docs/replay.html) | [离线对弈](xiangqi-ai/latest/board.html) · [训练进度](xiangqi-ai/progress.html) |
 | [Chrome 小恐龙](dino-ai/README.md) | [对比起跳前后的画面、特征和按键概率](dino-ai/docs/replay.html) | [运行方法](dino-ai/README.md#运行) · [游戏回放](dino-ai/results/game.gif) |
 
 **怎么打开回放？** GitHub 上可以直接看总图。要操作回放，下载并解压整个仓库，保留目录结构，用浏览器打开任一游戏目录下的 `docs/replay.html`。顶部可切换游戏。页面读取仓库权重预先算好的样例，断网可用，无需安装 Python。
@@ -21,7 +21,7 @@
 
 ```bash
 python -B docs/capture.py gomoku
-python -B docs/capture.py xiangqi-branches-full  # 需要 Node.js
+python -B docs/capture.py xiangqi-ai             # 需要 Node.js
 python -B docs/capture.py dino-ai                # 需要本机 Chrome 或 Chromium
 ```
 

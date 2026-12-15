@@ -12,7 +12,7 @@
 
 ![红走炮八平五后，三类输入汇入同一套六层 Transformer。四个头合成走法分，三个头合成棋路估值。反复试走后比较四条棋路，黑选炮2进4。](docs/network.svg)
 
-**[交互回放](docs/replay.html)** · 下载完整仓库后，用浏览器打开 `xiangqi-branches-full/docs/replay.html`。从「起点」依次点到第 3 着，留意棋盘、六层特征和两路输出怎样变。停在第 3 着切换上方四条棋路，就能直接比较终点估值。
+**[交互回放](docs/replay.html)** · 下载完整仓库后，用浏览器打开 `xiangqi-ai/docs/replay.html`。从「起点」依次点到第 3 着，留意棋盘、六层特征和两路输出怎样变。停在第 3 着切换上方四条棋路，就能直接比较终点估值。
 
 ### 跟着「炮2进4」走一遍
 
@@ -131,7 +131,7 @@ loss = policy + value + 0.5 × branchGap + 0.6 × ranking + 0.5 × worstReply
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-cd xiangqi-branches-full
+cd xiangqi-ai
 python -m pip install -r requirements.txt
 node --version
 ```
@@ -161,7 +161,7 @@ python -B train.py --out runs/first --device cpu --rounds 2 \
 
 ### 完整配置和离线棋盘
 
-后续都在 `xiangqi-branches-full/` 执行。新实验请使用空目录。下面先安装导出所需的依赖，再用默认每轮训练量跑 10 轮。有 CUDA 时自动使用 GPU。
+后续都在 `xiangqi-ai/` 执行。新实验请使用空目录。下面先安装导出所需的依赖，再用默认每轮训练量跑 10 轮。有 CUDA 时自动使用 GPU。
 
 ```bash
 python -m pip install -r requirements-export.txt
