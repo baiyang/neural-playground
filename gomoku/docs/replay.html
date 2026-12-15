@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>同一个格子怎样得到两份分数？ · 决策回放</title>
+  <link rel="stylesheet" href="../../docs/replay.css">
+  <style>
+    .candidate { margin-bottom: 18px }
+    .candidate button { font-variant-numeric: tabular-nums; font-size: 14px }
+    .layers { margin: 14px 0 20px }
+    .layers canvas { max-width: 105px }
+    .board svg { margin-bottom: 8px }
+    .track { display: flex; gap: 5px; margin: 12px 0; justify-content: center }
+    .track span { width: 17%; padding: 5px 0; text-align: center; border-radius: 6px; font-size: 13px; background: #fff; color: var(--ink) }
+    .track span b { display: block; font-size: 17px }
+    .track .here { box-shadow: inset 0 0 0 2px #d48135; color: var(--warm) }
+    .branch .metric { margin-top: 12px }
+    .branch + .branch { margin-top: 0 }
+    .formula { font-size: 19px; font-weight: 700; margin: 12px 0 4px }
+    .layers .map { position: relative; max-width: 105px }
+    .layers .map::after { content: ""; position: absolute; width: 6.25%; height: 6.25%;
+      top: var(--y); left: var(--x); outline: 2px solid #df6c12; box-shadow: 0 0 0 3px white }
+    .layers figure + figure::before { top: 40% }
+    .branch:first-child { color: var(--blue); background: #ebf4ff }
+    @media(max-width: 580px) {
+      .candidate button { font-size: 13px; padding: 6px }
+      .candidate .controls { width: 100%; gap: 4px }
+      .candidate button { flex: 1; white-space: normal }
+      .layers figure + figure::before { top: 39% }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <nav aria-label="游戏切换">
+    <strong>决策回放</strong>
+    <a href="../../gomoku/docs/replay.html" aria-current="page">五子棋</a>
+    <a href="../../xiangqi-branches-full/docs/replay.html">中国象棋</a>
+    <a href="../../dino-ai/docs/replay.html">小恐龙</a>
+    <a href="network.svg" target="_blank" rel="noopener">结构总图 ↗</a>
+  </nav>
+  <noscript>请在浏览器中启用 JavaScript，或打开结构总图。</noscript>
+  <header class="toolbar">
+    <div><h1>同一个格子怎样得到两份分数？</h1><p>第 260 轮权重 · 黑方落子 · 仅比较空格</p></div>
+    <div class="controls" id="positions" role="group" aria-label="选择棋局"></div>
+  </header>
+  <article>
+    <div class="row candidate">
+      <h2>比较排名前三的落点</h2>
+      <div class="controls" id="choices" role="group" aria-label="检查落点及其分数"></div>
+    </div>
+    <div class="with-board">
+      <figure class="board">
+        <svg viewBox="0 0 340 340" role="img" id="board" aria-label="当前棋盘"></svg>
+        <figcaption>输入 <b>3 × 16 × 16</b><br>黑棋、白棋、上一手</figcaption>
+        <small class="warm">橙圈标落点，小圆点标上一手</small>
+      </figure>
+      <div>
+        <div class="row">
+          <h3 class="blue">卷积这一路 · 每层输出 16 × 16 × 16</h3>
+          <span class="key" id="legend"></span>
+        </div>
+        <div class="layers" id="layers"></div>
+        <div class="branches">
+          <section class="branch">
+            <h3>看周围 · 1×1 卷积读出原始分</h3>
+            <p>每格的 16 个数合成 1 个分数，再把它限制在 −2 和 +2 之间。</p>
+            <div class="formula" id="raw"></div>
+            <div id="delta"></div>
+          </section>
+          <section class="branch">
+            <h3>看连线 · 同一棋盘只读黑白两层</h3>
+            <p id="line"></p>
+            <div class="track" id="track"></div>
+            <div id="local"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <div id="decision" class="verdict" aria-live="polite"></div>
+  </article>
+  <details>
+    <summary>为什么切换落点时卷积图不变？</summary>
+    <p>一次计算会同时给 256 个位置打分。切换落点只是在查看同一次计算里的另一个位置。切换棋局，才会改变网络的输入。每幅蓝图显示该层 ReLU 后 16 个通道的均值，橙框标出所查看的位置。同层各局面共用色阶。</p>
+    <p>另一条路用两层全连接给 243 种棋形打分（243×10 → 243×32 → 243×5），把正反两向的分数对齐取平均。全盘 672 条五格线段各自查表，每格取经过它的线段中的最高分。</p>
+    <p>所有空格的总分经过 Softmax 得到落子概率，概率越高表示越倾向于选这里。展示时分项分别四舍五入，合计使用原始数据。棋局为教学摆例，分数来自权重实测。</p>
+  </details>
+  <footer>离线样例 · 采样自 weights/immediate-260.pt · 训练、棋规和交叉熵见 gomoku/README.md</footer>
+</main>
+<script src="trace.js"></script>
+<script src="../../docs/replay.js"></script>
+<script>
+const coord = i => "ABCDEFGHIJKLMNOP"[i%16] + (1 + Math.floor(i/16));
+function board(s, move) {
+  const x = i => 26 + i%16 * 20;
+  const y = i => 26 + Math.floor(i/16) * 20;
+  let content = '<rect x="16" y="16" width="320" height="320" fill="#fbefd8" rx="6"/>';
+  for (let i = 0; i < 16; i++) {
+    const pos = x(i);
+    content += `<path stroke="#ac967a" d="M26 ${pos}H326M${pos} 26V326"/>
+      <text x="${pos}" y="13">${"ABCDEFGHIJKLMNOP"[i]}</text>
+      <text x="7" y="${pos+5}">${i+1}</text>`;
+  }
+  const circle = (i, color, r, stroke, width) =>
+    `<circle cx="${x(i)}" cy="${y(i)}" fill="${color}" r="${r}" stroke="${stroke}" stroke-width="${width}"/>`;
+  for (const i of s.black) content += circle(i, "#182e44", 8, "none", 0);
+  for (const i of s.white) content += circle(i, "white", 8, "#182e44", 1.5);
+  content += circle(s.white.at(-1), "#bc5304", 3.5, "none", 0);
+  content += circle(move.cell, "#fff4ce", 9, "#ce5a00", 3);
+  get("board").innerHTML = '<g text-anchor="middle" font-size="14" fill="#536981">' + content + '</g>';
+  get("board").setAttribute("aria-label", "黑棋 " + s.black.map(coord) + "。白棋 " + s.white.map(coord) +
+    "。上一手 " + coord(s.white.at(-1)) + "。检查 " + coord(move.cell));
+}
+function render(position, rank = 0) {
+  const s = trace[position], m = s.moves[rank], name = coord(m.cell);
+  choose("positions", ["挡住白棋", "黑棋成五", "争夺中腹"], position, i => render(i));
+  choose("choices", s.moves.map(c => coord(c.cell) + "　" + fixed(c.total)), rank, i => render(position, i));
+  board(s, m);
+  get("legend").textContent = "浅到深 · 图下为 " + name + " 的通道均值";
+  showLayers(s.maps, [1,2,3,4,5].map(i => "卷积 " + i), m.means.map(v => fixed(v)));
+  get("layers").style.setProperty("--x", m.cell%16 * 6.25 + "%");
+  get("layers").style.setProperty("--y", Math.floor(m.cell/16) * 6.25 + "%");
+  get("raw").textContent = name + " 原始分 " + fixed(m.raw);
+  get("delta").innerHTML = '调整量　<b>' + signed(m.delta) + '</b>';
+  get("line").textContent = "经过 " + name + " 的 " + m.count + " 条五格线段中，这一条得分最高。";
+  get("track").innerHTML = m.line.map(i =>
+    '<span class="' + (i === m.cell ? 'here' : '') + '"><b>' +
+    (s.white.includes(i) ? "○" : s.black.includes(i) ? "●" : "·") + '</b>' + coord(i) + '</span>'
+  ).join("");
+  get("local").innerHTML = '线段分　<b>' + fixed(m.local) + '</b>';
+  get("decision").innerHTML = `<b>${name} 得 ${fixed(m.total)} 分</b>线段分 ${fixed(m.local)} 加上调整量 ${signed(m.delta)}。
+    这个位置排第 ${rank+1}，落子概率为 ${percent(m.p, m.p < .001 ? 4 : 2)}。黑棋最终选第 1 名 ${coord(s.moves[0].cell)}。`;
+}
+render(0);
+</script>
+</body>
+</html>

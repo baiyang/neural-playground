@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>为什么黑方改走炮2进4？ · 决策回放</title>
+  <link rel="stylesheet" href="../../docs/replay.css">
+  <style>
+    .toolbar { gap: 10px }
+    .paths { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin-bottom: 16px }
+    .paths button { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 3px 12px }
+    .paths em { font-size: 13px; font-style: normal }
+    .board svg { max-width: 165px }
+    .layers { margin: 10px 0 12px }
+    .layers canvas { max-width: 84px }
+    .layers figure + figure::before { top: 46% }
+    .board figcaption { font-size: 13px }
+    .head-row { display: flex; justify-content: space-between; gap: 12px; margin-top: 7px; align-items: baseline; flex-wrap: wrap }
+    .head-row span { color: var(--ink) }
+    .branch details { border: 0; margin-top: 4px; padding: 0 }
+    .branch details p { font-size: 13px }
+    .stage { padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--line) }
+    @media(max-width: 850px) {
+      .paths { grid-template-columns: 1fr; gap: 5px }
+      .paths button { font-size: 14px; padding: 6px 10px }
+      .stage button { padding: 6px 10px }
+    }
+    @media(max-width: 600px) {
+      .stage .controls { display: grid; grid-template-columns: 1fr 1fr; width: 100% }
+      .paths button { font-size: 13px }
+      .layers { gap: 10px }
+      .layers h3 { font-weight: 500; white-space: nowrap }
+      .layers figure + figure::before { font-size: 10px; width: 10px; left: -10px; top: 51% }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <nav aria-label="游戏切换">
+    <strong>决策回放</strong>
+    <a href="../../gomoku/docs/replay.html">五子棋</a>
+    <a href="../../xiangqi-branches-full/docs/replay.html" aria-current="page">中国象棋</a>
+    <a href="../../dino-ai/docs/replay.html">小恐龙</a>
+    <a href="network.svg" target="_blank" rel="noopener">结构总图 ↗</a>
+  </nav>
+  <noscript>请在浏览器中启用 JavaScript，或打开结构总图。</noscript>
+  <header class="toolbar">
+    <div><h1>为什么黑方改走炮2进4？</h1><p>第 60 轮权重 · 红方开局炮八平五 · 比较 2 个首着，每个看 2 种应手</p></div>
+  </header>
+  <div id="paths" class="paths" role="group" aria-label="选择一条棋路，分数为走完三着后的估值"></div>
+  <article>
+    <div class="row stage">
+      <h2>沿着棋路，反复调用同一网络</h2>
+      <div id="steps" class="controls" role="group" aria-label="选择推演到哪一着"></div>
+    </div>
+    <div class="with-board">
+      <figure class="board">
+        <svg viewBox="0 0 234 260" id="board" role="img" aria-label="以黑方为视角的当前棋盘"></svg>
+        <figcaption id="turn"></figcaption>
+      </figure>
+      <div>
+        <div class="row"><h3 class="blue">六层 Transformer · 每层 101 × 128</h3><span class="key">每格特征强度从低到高</span></div>
+        <p id="input" class="muted"></p>
+        <div class="layers" id="layers"></div>
+        <p class="muted">每层先让各行互相参考（4 头，每头 32 维），再单独更新每行（128 → 512 → 128）。下面两路读同一张表。</p>
+      </div>
+    </div>
+    <div class="split"></div>
+    <div class="branches">
+      <section class="branch">
+        <div class="row"><h2>读棋盘行 · 试走哪一招？</h2><small>4 个输出头</small></div>
+        <div id="policy"></div>
+        <details id="policyDetail">
+          <summary>查看前两招如何合分</summary>
+          <div id="scores"></div>
+        </details>
+      </section>
+      <section class="branch">
+        <div class="row"><h2>读汇总行 · 这条棋路怎样？</h2><small>3 个输出头</small></div>
+        <div id="value"></div>
+        <details>
+          <summary>查看估值怎样合成</summary>
+          <div id="blend"></div>
+        </details>
+      </section>
+    </div>
+    <div class="verdict" aria-live="polite" id="decision"></div>
+  </article>
+  <details>
+    <summary>起点、颜色和分数怎么读？</summary>
+    <p>四条棋路共用起点，始终以黑方为下方。按钮右侧是试走三着后的估值。可以在同一着切换棋路，有共同前缀时图和数值也相同。每层图只显示 90 个棋盘位置，颜色表示该格 128 维特征的均方根，按层独立缩放。深色不代表好棋或高胜率。</p>
+    <p>策略分用于排序，越高越值得当前一方试走。每条棋路的估值始终以黑方为准，越高对黑方越有利。到达三着时棋盘程序只索取估值。</p>
+    <p>估值头预测最终胜和负、当前是否已终局、以及相对优劣。显示时做了四舍五入，实际计算使用原始值。</p>
+  </details>
+  <footer>离线样例 · 采样自 latest/weights.pt · 训练、复测和十项损失见 xiangqi-branches-full/README.md</footer>
+</main>
+<script src="trace.js"></script>
+<script src="../../docs/replay.js"></script>
+<script>
+const stateAt = (i, n) => trace.states[trace.paths[i].slice(0, n).join("/")];
+const leaves = trace.paths.map((_, i) => stateAt(i, 3));
+const minimum = [0,2].map(i => Math.min(leaves[i].value, leaves[i+1].value));
+const best = minimum[1] > minimum[0] ? 1 : 0;
+function board(s, after) {
+  let svg = '<rect width="234" height="260" rx="6" fill="#fbefd8"/>';
+  for (let j = 0; j < 10; j++) svg += '<path d="M13 ' + (13+26*j) + 'H221" stroke="#ba9f7b"/>';
+  for (let i = 0; i < 9; i++) {
+    const x = 13+26*i;
+    svg += '<path d="M'+x+' 13V117M'+x+' 143V247" stroke="#ba9f7b"/>';
+  }
+  svg += '<path d="M13 117V143M221 117V143M91 13l52 52M143 13L91 65M91 195l52 52M143 195L91 247" stroke="#ba9f7b"/>';
+  s.board.forEach((piece, i) => {
+    if (!piece) return;
+    const ink = piece <= 7 ? "#18334e" : "#ad311c";
+    svg += `<g transform="translate(${13+i%9*26} ${13+Math.floor(i/9)*26})">
+      <circle r="11.5" fill="#fff9ef" stroke="${ink}" stroke-width="1.5"/>
+      <text fill="${ink}" y="6" text-anchor="middle" font-size="17" font-weight="700">${" 将士象马车炮卒帅仕相马车炮兵"[piece]}</text></g>`;
+  });
+  if (after) {
+    // 棋盘以黑方为下方，用前后两盘找出下一着的起点和落点。
+    const from = s.board.findIndex((p,i) => p && !after.board[i]);
+    const to = s.board.findIndex((p,i) => p !== after.board[i] && after.board[i]);
+    const point = i => (13+i%9*26) + " " + (13+Math.floor(i/9)*26);
+    svg += `<path d="M${point(from)}L${point(to)}" stroke="#c65b09" stroke-width="3" stroke-dasharray="4 4"/>
+      <g transform="translate(${point(to)})"><circle r="11" fill="#fff3cc" fill-opacity=".6"
+        stroke="#c65b09" stroke-width="3"/></g>`;
+  }
+  get("board").innerHTML = svg;
+  get("board").setAttribute("aria-label", "红走炮八平五后，黑方在下。" + s.names.join("、") +
+    (after ? "。即将试走" + after.names.at(-1) : "。本条棋路结束"));
+}
+function render(path, depth) {
+  const s = stateAt(path, depth);
+  const side = depth%2 === 0 ? "黑" : "红";
+  choose("paths", leaves.map(l => l.names.join(" → ")), path, i => render(i, depth));
+  leaves.forEach((leaf, i) => {
+    const lower = leaf.value === minimum[Math.floor(i/2)];
+    const button = get("paths").children[i];
+    const label = "<span>" + button.textContent + "</span>";
+    button.innerHTML = label + "<em>" + (lower ? "较低分　" : "") + fixed(leaf.value,5) + "</em>";
+  });
+  const names = leaves[path].names;
+  choose("steps", ["起点", ...names.map((name,i) => (i+1)+" · "+name)], depth, i => render(path,i));
+  board(s, depth < 3 ? stateAt(path, depth+1) : null);
+  get("turn").textContent = depth < 3 ? "黑方在下 · 橙圈标下一着" : "黑方在下 · 已走完三着";
+  get("input").textContent = "1 行汇总 + 90 行棋盘 + 10 行着法（已填 " + depth + " 行）。起点不动，当前棋盘随试走更新。";
+  showLayers(s.maps, [1,2,3,4,5,6].map(i => "第" + i + "层"), []);
+  get("policyDetail").hidden = depth === 3;
+  if (depth < 3) {
+    const next = names[depth];
+    get("policy").innerHTML = '<p>' + side + "方有 " + s.count + " 个合法走法，策略分前两名</p>" +
+      s.top.map(a => '<div class="head-row"><b>' + a.name + (a.name === next ? "　← 本条棋路" : "") +
+        '</b><span>' + fixed(a.score,4) + '</span></div>').join("");
+    get("scores").innerHTML = s.top.map(a =>
+      `<p><b>${a.name}</b> 的策略、一步胜、危险原始分分别为 ${[a.policy,...a.risks].map(x => fixed(x)).join("、")}。
+      经过学习得到的权重合成 ${fixed(a.combined,4)}，加上吃子风险修正 ${fixed(a.capture,4)}。</p>`
+    ).join("");
+  } else {
+    get("policy").innerHTML = "<p>黑、红、黑共走了三着。这次只给整条棋路打分，停止挑选下一招。</p>";
+  }
+  const [open, win, draw, loss] = s.terminal;
+  const w = trace.blend;
+  const mid = (1-w)*(s.wdl[0]-s.wdl[2]) + w*Math.tanh(s.rank);
+  get("value").innerHTML = '<div class="head-row"><b class="metric">' + fixed(s.value,5) +
+    '</b><span>' + (depth === 3 ? "终点估值 · 参与比较" : "途中估值 · 仅供查看") +
+    '</span></div><p>最终胜 / 和 / 负　' + s.wdl.map(n => percent(n,1)).join(" / ") + "</p>";
+  get("blend").innerHTML = `<p>排序头输出 ${fixed(s.rank,4)}。把它用 tanh 压到 −1 至 1，以 ${percent(w)} 的权重和“最终胜率减负率”混合，得到未结束时的分数 ${fixed(mid,5)}。</p>
+    <p>终局头给出的未结束、已胜、已和、已负概率分别是 ${[open,win,draw,loss].map(x => percent(x,3)).join("、")}。用已胜减已负，加上未结束概率乘以上面的分数，得到估值。</p>`;
+  get("decision").innerHTML = `<b>最终落子　${leaves[best*2].names[0]}</b>各取两种应手中对黑方更不利的估值。
+    ${leaves[0].names[0]} 为 ${fixed(minimum[0],5)}，${leaves[2].names[0]} 为 ${fixed(minimum[1],5)}。黑方选其中较高的一个。`;
+}
+render(best*2, 0);
+</script>
+</body>
+</html>

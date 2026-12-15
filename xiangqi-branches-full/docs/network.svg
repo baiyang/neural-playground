@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="782" viewBox="0 0 900 782" lang="zh-CN" role="img" aria-labelledby="title description">
+  <title id="title">一套六层编码器，两路输出，反复试走</title>
+  <desc id="description">起点和当前棋盘、状态和历史、着法序列拼成 101 行。六层 Transformer 后，四个输出头给合法走法打分，三个头给棋路估值。沿虚线试走三着，再比较每个首着的最低分。</desc>
+  <style>
+    text { font: 16px "Noto Sans CJK SC","Microsoft YaHei",sans-serif; text-anchor: middle; fill: #182e44 }
+    .head { font-size: 21px; font-weight: 700 }
+    .strong { font-size: 18px; font-weight: 700 }
+    .sub { fill: #52677c; font-size: 15px }
+    .left { text-anchor: start }
+    .right { text-anchor: end }
+    .blue { fill: #155aa8; font-weight: 700 }
+    .teal { fill: #006b5c; font-weight: 700 }
+    .purple { fill: #7040a4; font-weight: 700 }
+    .link, .arrow { fill: none; stroke: #506883; stroke-width: 2; stroke-linejoin: round }
+    .arrow { marker-end: url(#end) }
+  </style>
+  <defs>
+    <marker id="end" refX="7" refY="5" markerWidth="9" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L7 5 1 9" stroke="#506883" stroke-width="2" fill="none"/></marker>
+    <pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#e9f4ff"/><path d="M0 8V0H8" fill="none" stroke="#84b9e1" stroke-width="1.3"/>
+    </pattern>
+    <g id="token">
+      <rect width="68" height="66" fill="url(#grid)" stroke="#316fb1"/>
+      <path d="M0 0H68V5H0Z" fill="#9063c2"/><path d="M0 58H68V66H0Z" fill="#5ea7ac"/>
+    </g>
+    <g id="layer">
+      <g transform="matrix(.94 .22 -.34 .84 -24 -29)">
+        <use xlink:href="#token" x="12" y="-14"/><use xlink:href="#token" x="6" y="-7"/><use xlink:href="#token"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="900" height="782" rx="16" fill="#f9fbfe"/>
+  <text x="25" y="37" class="head left">红走炮八平五　·　黑方怎样比较两种首着？</text>
+  <text x="875" y="36" class="sub right">实线为网络计算　·　虚线为试走</text>
+  <path d="M24 54H876" stroke="#cfdae7"/>
+  <text x="185" y="88" class="strong">状态与起点历史</text>
+  <text x="454" y="88" class="strong">起点棋盘 + 当前棋盘</text>
+  <text x="725" y="88" class="strong">已试走的着法与历史</text>
+  <text x="185" y="119" class="purple">1 × 128</text>
+  <text x="454" y="119" class="blue">90 × 128</text>
+  <text x="725" y="119" class="teal">10 × 128</text>
+  <path class="link" d="M185 131V146H725V131M454 131V146"/>
+  <path class="arrow" d="M185 146H56V271H70"/>
+  <text x="454" y="179" class="strong blue">拼接并归一化　→　101 行，每行 128 个数</text>
+  <g transform="translate(0 273)">
+    <use xlink:href="#layer" x="110"/><use xlink:href="#layer" x="253"/><use xlink:href="#layer" x="396"/>
+    <use xlink:href="#layer" x="539"/><use xlink:href="#layer" x="682"/><use xlink:href="#layer" x="825"/>
+    <path class="arrow" d="M163 0H198"/><path class="arrow" d="M306 0H341"/><path class="arrow" d="M449 0H484"/>
+    <path class="arrow" d="M592 0H627"/><path class="arrow" d="M735 0H770"/>
+    <text x="110" y="-63">第 1 层</text><text x="253" y="-63">第 2 层</text><text x="396" y="-63">第 3 层</text>
+    <text x="539" y="-63">第 4 层</text><text x="682" y="-63">第 5 层</text><text x="825" y="-63">第 6 层</text>
+    <text x="110" y="61" class="blue">101 × 128</text><text x="253" y="61" class="blue">101 × 128</text>
+    <text x="396" y="61" class="blue">101 × 128</text><text x="539" y="61" class="blue">101 × 128</text>
+    <text x="682" y="61" class="blue">101 × 128</text><text x="825" y="61" class="blue">101 × 128</text>
+  </g>
+  <text x="432" y="371" class="sub">每层都做 4 头自注意力（4 × 32），再做逐行变换（128 → 512 → 128）</text>
+  <path class="arrow" d="M825 348V392H259V414"/><path class="arrow" d="M679 392V414"/>
+  <circle cx="679" cy="392" r="4" fill="#506883"/>
+  <rect x="56" y="424" width="408" height="231" fill="#e2f5ee" rx="14"/>
+  <rect x="478" y="424" width="402" height="231" fill="#f0ebfc" rx="14"/>
+  <text x="260" y="453" class="strong teal">读 90 个格子　·　下一着试什么？</text>
+  <text x="260" y="481">M 个合法走法　→　M × 80　→　M × 96</text>
+  <text x="260" y="514">① 策略　② 一步胜　③ 危险　各 96 → 1</text>
+  <text x="260" y="542">④ 吃子风险　M × 90 × 3 → M × 6 → M</text>
+  <text x="260" y="574" class="teal">前三项合成一分，再加第四项　→　M 个分数</text>
+  <path class="arrow" d="M260 584V602"/>
+  <text x="260" y="632" class="strong teal">从 45 招里先挑出「炮8进7」「炮2进4」</text>
+  <path class="arrow" stroke-dasharray="6 5" d="M56 625H22V88H82"/>
+  <text x="260" y="687" class="teal">棋盘试走后，带着新局面回到同一网络</text>
+  <text x="679" y="453" class="strong purple">读汇总行　·　这条棋路怎么样？</text>
+  <text x="679" y="481">⑤ 胜和负　128 → 3</text>
+  <text x="679" y="514">⑥ 终局　135 → 64 → 4</text>
+  <text x="679" y="542">⑦ 排序　135 → 64 → 1</text>
+  <text x="679" y="574" class="purple">三项合并　→　1 个黑方视角的估值</text>
+  <path class="arrow" d="M679 584V602"/>
+  <text x="679" y="632" class="strong purple">试走到第 3 着，读取各条棋路的估值</text>
+  <path class="arrow" d="M679 655V700"/>
+  <rect x="24" y="711" width="852" height="54" fill="#e2effa" rx="12"/>
+  <text x="450" y="745" class="strong blue">各取两条棋路的较低分　·　炮2进4（−0.08797）高于炮8进7（−0.08817）　→　选炮2进4</text>
+</svg>

@@ -1,55 +1,84 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="614" viewBox="0 0 800 614" role="img" aria-labelledby="title desc" lang="zh-CN">
-  <title id="title">五子棋策略网络的两条路径</title>
-  <desc id="desc">三张 16×16 棋盘经过五层卷积和一层逐格打分。前两张棋盘还经过共享的五格线段网络。两路各输出 256 个分数，逐格相加后屏蔽占用点。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="654" viewBox="0 0 900 654" lang="zh-CN" role="img" aria-labelledby="title description">
+  <title id="title">同一个 F1，两个分数，一次落子</title>
+  <desc id="description">黑方的三张棋盘图一路经过五层卷积求调整量，另一路用其中两张查五格线段评分。两路按位置相加，F1 在空格中得分最高。</desc>
   <style>
-    text { font: 17px "Noto Sans CJK SC","Microsoft YaHei",sans-serif; fill: #20344b }
-    .title { font-size: 19px; font-weight: 700 }
-    .size { font-weight: 700; text-anchor: end; fill: #1856a1 }
-    .local { fill: #007264 }
-    .rule { stroke: #cedbe6; fill: none }
-    .arrow { fill: none; stroke: #54718b; stroke-width: 2; marker-end: url(#tip) }
+    text { font: 16px "Noto Sans CJK SC","Microsoft YaHei",sans-serif; text-anchor: middle; fill: #182e44 }
+    .head { font-size: 21px; font-weight: 700 }
+    .strong { font-size: 18px; font-weight: 700 }
+    .sub { fill: #52677c; font-size: 15px }
+    .left { text-anchor: start }
+    .right { text-anchor: end }
+    .blue { fill: #155aa8; font-weight: 700 }
+    .teal { fill: #006b5c; font-weight: 700 }
+    .purple { fill: #7040a4; font-weight: 700 }
+    .link, .arrow { fill: none; stroke: #506883; stroke-width: 2; stroke-linejoin: round }
+    .arrow { marker-end: url(#end) }
   </style>
   <defs>
-    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#54718b"/></marker>
-    <pattern id="grid" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 3V0H3" stroke="#97b6cf" stroke-width=".8" fill="none"/></pattern>
+    <marker id="end" refX="7" refY="5" markerWidth="9" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L7 5 1 9" stroke="#506883" stroke-width="2" fill="none"/></marker>
+    <pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#e9f4ff"/><path d="M0 8V0H8" fill="none" stroke="#84b9e1" stroke-width="1.3"/>
+    </pattern>
+    <g id="sheet"><rect width="64" height="64" fill="url(#grid)" stroke="#3177b5" stroke-width="1.4"/></g>
+    <g id="stack" transform="matrix(.51 .17 -.19 .55 -19 -15)">
+      <use xlink:href="#sheet" x="24" y="-32"/><use xlink:href="#sheet" x="18" y="-24"/>
+      <use xlink:href="#sheet" x="12" y="-16"/><use xlink:href="#sheet" x="6" y="-8"/>
+      <use xlink:href="#sheet"/><rect x="16" y="16" width="24" height="24" fill="#4692cf"/>
+    </g>
+    <pattern id="table" width="7" height="6" patternUnits="userSpaceOnUse">
+      <rect width="7" height="6" fill="#ece5fa"/><path d="M0 6V0H7" stroke="#ae92d5" fill="none"/>
+    </pattern>
+    <g id="stone"><circle r="15" fill="white" stroke="#455972" stroke-width="1.8"/></g>
   </defs>
-  <rect width="800" height="614" fill="#fff" rx="12"/>
-  <rect x="18" y="14" width="764" height="82" rx="9" fill="#f0f5fa"/>
-  <g transform="translate(44 39)" stroke="#5a83a8">
-    <rect x="20" y="-16" width="48" height="48" fill="#adcde6"/>
-    <rect x="10" y="-8" width="48" height="48" fill="#d8e9f6"/>
-    <rect width="48" height="48" fill="#fff"/><rect width="48" height="48" fill="url(#grid)"/>
+  <rect width="900" height="654" rx="16" fill="#f9fbfe"/>
+  <text class="head left" x="24" y="37">白棋刚下 E1　·　黑棋该下在哪里？</text>
+  <text class="sub right" x="876" y="36">通道 × 行 × 列　·　堆叠示意</text>
+  <path d="M24 54H876" stroke="#cfdae7"/>
+  <g transform="translate(49 101)">
+    <path d="M-18 0H307M0 -21V21M48 -21V21M96 -21V21M144 -21V21M192 -21V21M240 -21V21M288 -21V21" stroke="#9cabbc"/>
+    <circle r="15" fill="#20344b"/><use xlink:href="#stone" x="48"/><use xlink:href="#stone" x="96"/>
+    <use xlink:href="#stone" x="144"/><use xlink:href="#stone" x="192"/>
+    <circle cx="192" r="4" fill="#bb590f"/><circle cx="240" r="16" fill="#ffedd4" stroke="#b85c0f" stroke-width="2" stroke-dasharray="4 3"/>
+    <text y="45">A1</text><text x="48" y="45">B1</text><text x="96" y="45">C1</text><text x="144" y="45">D1</text>
+    <text x="192" y="45">E1</text><text x="240" y="45" style="fill:#ab4c00;font-weight:700">F1</text><text x="288" y="45">G1</text>
   </g>
-  <text x="136" y="62" class="title">当前局面　己方棋子、对方棋子、上一手</text>
-  <text x="756" y="62" class="size">3 × 16 × 16</text>
-  <path d="M400 96V113H203V130" class="arrow"/>
-  <path d="M400 113H597V130" class="arrow"/>
-
-  <rect x="18" y="132" width="370" height="332" rx="9" fill="#eff6ff"/>
-  <text x="38" y="165" class="title" style="fill:#1856a1">卷积路径 · 读三张棋盘</text>
-  <path class="rule" d="M38 181H368M38 301H368M38 381H368"/>
-  <text x="38" y="207">卷积 1　3×3 + ReLU</text><text class="size" x="368" y="207">16 × 16 × 16</text>
-  <text x="38" y="247">卷积 2　3×3 + ReLU</text><text class="size" x="368" y="247">16 × 16 × 16</text>
-  <text x="38" y="287">卷积 3　3×3 + ReLU</text><text class="size" x="368" y="287">16 × 16 × 16</text>
-  <text x="38" y="327">卷积 4　3×3 + ReLU</text><text class="size" x="368" y="327">16 × 16 × 16</text>
-  <text x="38" y="367">卷积 5　3×3 + ReLU</text><text class="size" x="368" y="367">16 × 16 × 16</text>
-  <text x="38" y="407">逐格打分　1×1 卷积</text><text class="size" x="368" y="407">1 × 16 × 16</text>
-  <text x="38" y="447">展平并限制分值范围</text><text class="size" x="368" y="447">256</text>
-
-  <rect x="412" y="132" width="370" height="332" rx="9" fill="#eaf8f4"/>
-  <text x="432" y="165" class="title local">线段路径 · 只读双方棋子</text>
-  <path class="rule" d="M432 181H762M432 301H762M432 381H762"/>
-  <text x="432" y="207">列出五格的所有棋形</text><text class="size local" x="762" y="207">243 × 10</text>
-  <text x="432" y="247">全连接 1 + ReLU</text><text class="size local" x="762" y="247">243 × 32</text>
-  <text x="432" y="287">全连接 2　输出五个分数</text><text class="size local" x="762" y="287">243 × 5</text>
-  <text x="432" y="327">正反方向对齐后取平均</text><text class="size local" x="762" y="327">243 × 5</text>
-  <text x="432" y="367">按盘面中每条线段查分</text><text class="size local" x="762" y="367">672 × 5</text>
-  <text x="432" y="407">按格收集，补齐到 20 项</text><text class="size local" x="762" y="407">256 × 20</text>
-  <text x="432" y="447">每格保留最高分</text><text class="size local" x="762" y="447">256</text>
-
-  <path d="M203 464V482H597V464" class="arrow" style="marker-end:none"/>
-  <path d="M400 482V499" class="arrow"/>
-  <rect x="18" y="501" width="764" height="97" rx="9" fill="#183452"/>
-  <text x="400" y="538" text-anchor="middle" class="title" style="fill:#fff">逐格相加　卷积得分 + 线段得分 → 256 个落点分</text>
-  <text x="400" y="573" text-anchor="middle" style="fill:#d9edff">屏蔽已占位置 → Softmax → 256 个概率，已占位置为 0</text>
+  <path class="arrow" d="M368 108H423"/>
+  <g transform="matrix(1 .24 -.48 .78 498 97)">
+    <use xlink:href="#sheet" x="32" y="-48"/><rect x="48" y="-48" width="8" height="8" fill="#c15b19"/>
+    <use xlink:href="#sheet" x="16" y="-24"/><rect x="20" y="-24" width="16" height="5" fill="#155aa8"/>
+    <use xlink:href="#sheet"/><path d="M0 0h5v5H0ZM32 8h5v5h-5ZM40 40h5v5h-5ZM44 52h5v5h-5Z" fill="#1e3651"/>
+  </g>
+  <text x="736" y="103" class="strong">己方、对方、上一手</text>
+  <text x="736" y="133" class="blue">3 × 16 × 16</text>
+  <path class="arrow" d="M525 168V183H230V206"/><path class="arrow" d="M525 183H670V206"/>
+  <circle cx="525" cy="183" r="4" fill="#506883"/>
+  <text x="230" y="234" class="strong blue">读三张图　·　看周围</text>
+  <text x="670" y="234" class="strong purple">读双方棋子　·　看五格连线</text>
+  <path d="M450 224V488" stroke="#d5dfeb" stroke-dasharray="5 5"/>
+  <g transform="translate(0 298)">
+    <use xlink:href="#stack" x="52"/><use xlink:href="#stack" x="140"/><use xlink:href="#stack" x="228"/>
+    <use xlink:href="#stack" x="316"/><use xlink:href="#stack" x="404"/>
+    <path class="arrow" d="M85 0H105"/><path class="arrow" d="M173 0H193"/><path class="arrow" d="M261 0H281"/><path class="arrow" d="M349 0H369"/>
+    <text x="52" y="52">卷积 1</text><text x="140" y="52">卷积 2</text><text x="228" y="52">卷积 3</text>
+    <text x="316" y="52">卷积 4</text><text x="404" y="52">卷积 5</text>
+  </g>
+  <text x="230" y="382" class="blue">每层 3×3 + ReLU　→　16 × 16 × 16</text>
+  <path class="arrow" d="M230 395V416"/>
+  <text x="230" y="442">1×1 卷积　→　1 × 16 × 16　→　256</text>
+  <text x="230" y="477" class="strong blue">F1 原始分 2.665　→　调整量 +1.740</text>
+  <g fill="url(#table)" stroke="#8651b7" transform="translate(0 261)">
+    <rect x="512" width="42" height="66"/><rect x="625" width="91" height="66"/><rect x="792" width="28" height="66"/>
+    <path d="M512 30h42v6h-42ZM625 30h91v6h-91ZM792 30h28v6h-28Z" fill="#956bc8" stroke="none"/>
+    <path class="arrow" d="M567 33H611"/><path class="arrow" d="M729 33H779"/>
+  </g>
+  <text x="533" y="350">243 × 10</text><text x="670" y="350">243 × 32</text><text x="806" y="350">243 × 5</text>
+  <text x="670" y="382" class="purple">两层全连接　·　正反读后取平均</text>
+  <path class="arrow" d="M670 395V416"/>
+  <text x="670" y="442">查表 672 × 5　→　256 × 20　→　每格取最高分</text>
+  <text x="670" y="477" class="strong purple">经过 F1 的 8 条线中，B1～F1 得 7.379</text>
+  <path class="arrow" d="M230 492V521H416"/><path class="arrow" d="M670 492V521H484"/>
+  <circle cx="450" cy="521" r="24" fill="#173957"/><path d="M439 521H461M450 510V532" stroke="white" stroke-width="3"/>
+  <text x="450" y="572" class="strong">256 格逐一相加　·　F1 得分 1.740 + 7.379 ≈ 9.119</text>
+  <rect x="24" y="592" width="852" height="46" rx="10" fill="#dcf4eb"/>
+  <text class="strong teal" x="450" y="622">只比较 248 个空格　→　F1 得 9.119，G1 得 1.060　→　黑棋下 F1</text>
 </svg>
