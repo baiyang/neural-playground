@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在浏览器里和神经网络下五子棋、中国象棋。">
+  <title>对弈试玩 · 神经网络实验场</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; background: #f6f4eb; color: #19271f; }
+    body { margin: 0; }
+    main { max-width: 52rem; margin: auto; padding: clamp(3rem, 10vh, 7rem) 1.5rem 3rem; }
+    h1 { margin: 0; font-size: clamp(2rem, 8vw, 4rem); line-height: 1.18; }
+    p { margin: .8rem 0 0; line-height: 1.65; color: #42564a; }
+    nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; margin-top: 2rem; }
+    .game { display: block; padding: 1.2rem; border: 1px solid #b9c9b9; border-radius: .75rem; background: #fffdf7; color: inherit; text-decoration: none; }
+    .game:hover, .game:focus-visible { border-color: #1b6343; background: #eff6ec; }
+    a:focus-visible { outline: 3px solid #1b6343; outline-offset: 3px; }
+    .game strong { display: block; font-size: 1.25rem; }
+    .game span { display: block; margin-top: .35rem; color: #42564a; }
+    footer { margin-top: 2rem; }
+    footer a { color: #215e43; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>神经网络对弈</h1>
+    <p>选一盘棋，直接在浏览器里和 AI 对弈。</p>
+    <nav aria-label="选择游戏">
+      <a class="game" href="./gomoku/">
+        <strong>五子棋</strong>
+        <span>16×16 自由局 · CNN</span>
+      </a>
+      <a class="game" href="./xiangqi/">
+        <strong>中国象棋</strong>
+        <span>分支预测模型 · 可看 AI 的候选走法</span>
+      </a>
+    </nav>
+    <footer><a href="https://github.com/baiyang/neural-playground">查看项目源码和训练记录</a></footer>
+  </main>
+</body>
+</html>
